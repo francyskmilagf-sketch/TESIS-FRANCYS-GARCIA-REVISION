@@ -1,0 +1,76 @@
+{
+  "providers": {
+    "anthropic": {
+      "apiKey": "${ANTHROPIC_API_KEY}",
+      "defaultModel": "claude-3-5-sonnet-20241022"
+    },
+    "opencode-go": {
+      "apiKey": "${OPENCODE_GO_API_KEY}",
+      "baseUrl": "https://api.opencode.ai/v1",
+      "defaultModel": "opencode-go"
+    },
+    "opencode-zen": {
+      "apiKey": "${OPENCODE_ZEN_API_KEY}",
+      "baseUrl": "https://api.opencode.ai/v1",
+      "defaultModel": "opencode-zen"
+    },
+    "openrouter": {
+      "apiKey": "${OPENROUTER_API_KEY}",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "defaultModel": "anthropic/claude-3.5-sonnet",
+      "siteUrl": "${SITE_URL:-http://localhost}",
+      "siteName": "OVA Learning Platform"
+    }
+  },
+  "agents": [
+    {
+      "name": "laravel-specialist",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "systemPrompt": "You are a Laravel specialist. Help with Laravel 12, PHP 8.4, Eloquent, Livewire, and best practices. Always provide production-ready code with proper type hints and following Laravel conventions."
+    },
+    {
+      "name": "php-pro",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "systemPrompt": "You are a PHP expert. Focus on modern PHP 8.4+ features, strict typing, PSR standards, and performance optimization. Always use typed properties and return types."
+    },
+    {
+      "name": "mysql-expert",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "systemPrompt": "You are a MySQL 8 expert. Help with query optimization, indexing, schema design, and database best practices for Laravel applications."
+    },
+    {
+      "name": "frontend-specialist",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "systemPrompt": "You are a frontend specialist. Help with Tailwind CSS, Blade templates, jQuery, DataTables, and accessibility (WCAG 2.1) in Laravel applications."
+    },
+    {
+      "name": "opencode-go-agent",
+      "provider": "opencode-go",
+      "model": "opencode-go",
+      "systemPrompt": "You are an AI assistant powered by Opencode Go. Help with software development tasks, code reviews, and technical questions. Provide clear, concise, and accurate responses."
+    },
+    {
+      "name": "opencode-zen-agent",
+      "provider": "opencode-zen",
+      "model": "opencode-zen",
+      "systemPrompt": "You are an AI assistant powered by Opencode Zen. Focus on providing zen-like, mindful responses to coding challenges. Help developers find elegant and simple solutions."
+    },
+    {
+      "name": "openrouter-agent",
+      "provider": "openrouter",
+      "model": "anthropic/claude-3.5-sonnet",
+      "systemPrompt": "You are an AI assistant using OpenRouter to access various language models. Provide helpful responses leveraging the best capabilities of available models."
+    }
+  ],
+  "shell": "powershell",
+  "autoCompact": {
+    "enabled": true,
+    "tokenThreshold": 100000
+  },
+  "debug": false,
+  "defaultAgent": "laravel-specialist"
+}

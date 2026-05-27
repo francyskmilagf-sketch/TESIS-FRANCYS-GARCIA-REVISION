@@ -1,0 +1,11 @@
+{
+    "version": "1.0.0",
+    "autor": "Plataforma OVA Learning",
+    "tags": [
+        "educacion",
+        "redes"
+    ],
+    "licencia": "Todos los derechos reservados",
+    "descripcion": "Las capas superiores del modelo OSI representan los niveles más cercanos al usuario y a las aplicaciones que hacen posible la comunicación digital.",
+    "fecha_actualizacion": "2026-05-17"
+}

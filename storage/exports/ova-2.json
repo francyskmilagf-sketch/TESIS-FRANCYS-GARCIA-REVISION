@@ -1,0 +1,63 @@
+{
+    "export_info": {
+        "exported_at": "2026-05-21T23:07:57+00:00",
+        "app_version": "1.0.0",
+        "export_type": "ova_full"
+    },
+    "metadata": {
+        "version": "1.0.0",
+        "autor": "Francys García",
+        "tags": [
+            "capa-fisica",
+            "redes",
+            "educacion"
+        ],
+        "licencia": "Todos los derechos reservados",
+        "descripcion": "OVA de Capa Física - Redes de Computadoras....--",
+        "fecha_actualizacion": "2026-05-17"
+    },
+    "ova": {
+        "numero_modulo": "2",
+        "titulo": "Capa física",
+        "descripcion": "La capa física es la base del modelo de referencia OSI y constituye el primer nivel en el proceso de comunicación de datos. Su función principal es garantizar que los bits —las unidades más pequeñas de información digital— puedan transmitirse de un dispositivo a otro a través de distintos medios físicos, como cables de cobre, fibra óptica o señales inalámbricas.",
+        "guia": null
+    },
+    "lecciones": [
+        {
+            "titulo": "Degradación en la transmisión de datos",
+            "objetivo": "En cualquier sistema de comunicaciones se debe aceptar que la señal que se recibe diferirá de la señal transmitida debido a varias adversidades y dificultades sufridas en la transmisión.",
+            "introduccion": "Comprender estos conceptos es esencial para diseñar redes más eficientes y entender las limitaciones de los medios físicos.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Tipos de señales",
+            "objetivo": "En la capa física, los datos se transmiten como señales. Estas señales pueden tener distintas formas y comportamientos.",
+            "introduccion": "Esta lección te permitirá entender cómo se representan los datos físicamente y por qué algunas tecnologías eligen un tipo de señal sobre otra.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Modos de transmisión",
+            "objetivo": "En la transmisión de datos, no solo importa qué se transmite, sino también cómo fluye esa información entre dispositivos.",
+            "introduccion": "Estos conceptos definen si una comunicación es rápida, eficiente, simultánea, o si tiene restricciones.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Medios de transmisión",
+            "objetivo": "En la capa física del modelo OSI, los medios de transmisión representan el soporte físico o ambiente por el cual se transportan las señales.",
+            "introduccion": "",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "version": "1.0.0",
+    "autor": "Profesor Test...",
+    "tags": [
+        "capa-enlace",
+        "redes",
+        "modelo OSI"
+    ],
+    "licencia": "Todos los derechos reservados",
+    "descripcion": "OVA de Capa de enlace de datos",
+    "fecha_actualizacion": "2026-05-17"
+}

@@ -1,0 +1,56 @@
+{
+  "project": {
+    "name": "OVA Learning Platform",
+    "description": "Laravel 12 educational platform for managing OVAs (Objetos Virtuales de Aprendizaje)",
+    "type": "laravel-educational-lms",
+    "stack": {
+      "backend": "Laravel 12 + PHP 8.4",
+      "frontend": "Tailwind CSS v3 + Blade + Livewire",
+      "database": "MySQL 8",
+      "testing": "PHPUnit + Playwright"
+    }
+  },
+  "skills": {
+    "technical": [
+      "jeffallan/claude-skills@laravel-specialist",
+      "jeffallan/claude-skills@php-pro",
+      "planetscale/database-skills@mysql"
+    ],
+    "context": [
+      "github/awesome-copilot@memory-merger",
+      "github/awesome-copilot@context-map",
+      "obra/episodic-memory@remembering-conversations",
+      "wshobson/agents@prompt-engineering-patterns",
+      "obra/superpowers@requesting-code-review"
+    ],
+    "available": [
+      "accessibility",
+      "frontend-design",
+      "tailwind-css-patterns",
+      "playwright-testing",
+      "quality-gates"
+    ]
+  },
+  "context": {
+    "max_tokens": 120000,
+    "strategy": "context-map",
+    "memory": {
+      "enabled": true,
+      "persist_conversations": true,
+      "learn_from_corrections": true
+    }
+  },
+  "patterns": {
+    "load_only_relevant": true,
+    "prioritize_recent": true,
+    "cache_common_patterns": true
+  },
+  "instructions": {
+    "sources": [
+      "AGENTS.md",
+      "README.md",
+      "composer.json",
+      "package.json"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "version": "1.0.2",
+    "autor": "Francys Garcia Farias",
+    "tags": [
+        "educacion",
+        "modelo OSI",
+        "comunicacion de datos"
+    ],
+    "licencia": "Todos los derechos reservados",
+    "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+    "fecha_actualizacion": "2026-05-21",
+    "imported_from": "1.0.2",
+    "imported_at": "2026-05-21T22:50:05+00:00"
+}

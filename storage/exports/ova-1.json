@@ -1,0 +1,316 @@
+{
+    "export_info": {
+        "exported_at": "2026-05-22T00:34:55+00:00",
+        "app_version": "1.0.0",
+        "export_type": "ova_full"
+    },
+    "metadata": {
+        "version": "1.0.2",
+        "autor": "Francys Garcia Farias",
+        "tags": [
+            "educacion",
+            "modelo OSI",
+            "comunicacion de datos"
+        ],
+        "licencia": "Todos los derechos reservados",
+        "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+        "fecha_actualizacion": "2025-05-17",
+        "historial": [
+            {
+                "version": "1.0.2",
+                "fecha": "2026-05-17 20:48:50",
+                "cambios": {
+                    "version_anterior": "1.0.1",
+                    "autor": "Francys Garcia Farias",
+                    "tags": [
+                        "educacion",
+                        "modelo OSI",
+                        "comunicacion de datos"
+                    ],
+                    "licencia": "Todos los derechos reservados",
+                    "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+                    "fecha_actualizacion": "2025-05-17"
+                }
+            },
+            {
+                "version": "1.0.1",
+                "fecha": "2026-05-17 20:47:55",
+                "cambios": {
+                    "version_anterior": "1.0.0",
+                    "autor": "Francys Garcia Farias",
+                    "tags": [
+                        "educacion",
+                        "modelo OSI"
+                    ],
+                    "licencia": "Todos los derechos reservados",
+                    "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+                    "fecha_actualizacion": "2025-05-17"
+                }
+            }
+        ]
+    },
+    "ova": {
+        "numero_modulo": "1",
+        "titulo": "Comunicación de Datos",
+        "descripcion": "La comunicación de datos es el eje fundamental que permite a los sistemas informáticos y a las redes modernas intercambiar información de manera eficiente, segura y confiable. En un mundo cada vez más interconectado, comprender cómo viajan los datos, qué tecnologías los soportan y cuáles son los principios que garantizan su transmisión resulta esencial para estudiantes, profesionales y cualquier persona interesada en el ámbito digital.",
+        "guia": {
+            "titulo": "Guía del Módulo 1: Comunicación",
+            "descripcion": "Esta guía proporciona los conceptos fundamentales para comprender la comunicación de datos en sistemas modernos, incluyendo tipos de redes, transmisión de datos y modelos de referencia.",
+            "objetivos": [],
+            "material_apoyo": "guias\/nF9SlfzhSVRGqX8lPpOpuvvfUhTctmzfxwlIYezT.pdf"
+        }
+    },
+    "lecciones": [
+        {
+            "titulo": "Tipos de redes",
+            "objetivo": "En el mundo actual, donde la conectividad es fundamental para el trabajo, la educación y la vida cotidiana, las redes de datos son el eje central de la comunicación digital. Esta lección te introduce a los diferentes tipos de redes que permiten esta conexión, desde las pequeñas redes locales hasta las que abarcan todo el planeta.",
+            "introduccion": "Una red informática, también conocida como red de comunicaciones de datos o red de computadoras, es la interconexión de distintos sistemas informáticos a través de una serie de dispositivos de telecomunicaciones y un medio físico (alámbrico o inalámbrico).",
+            "refuerzo": null,
+            "bloques": [],
+            "actividades_refuerzo": [
+                {
+                    "id": 192,
+                    "titulo": "YA PROBADO, EXCELENTE DRAG AND DROP",
+                    "subtipo": "dragdrop",
+                    "instrucciones": "ARRASTRA LAS TARJETAS AL LUGAR CORRECTO",
+                    "dragdrop_items": [
+                        {
+                            "texto": "biblioteca: conjunto de computadoras conjuntas en un mismo piso",
+                            "zona": "LAN",
+                            "imagen": "actividades\/fKkGkKEinb5Ezm6syk8KHcWvxxtAgkbUvcUA8dTa.jpg",
+                            "orden": 0
+                        },
+                        {
+                            "texto": "gobierno: varios edificios juntos que permiten el desarrollo de diferentes areas del gobierno.",
+                            "zona": "MAN",
+                            "imagen": "actividades\/P8Knp6bs7Frahal3vDmq1y37jehMFXrwAEhqPhWF.jpg",
+                            "orden": 1
+                        },
+                        {
+                            "texto": "Red de fibra que une 5 campus universitarios en distintas partes de la ciudad",
+                            "zona": "LAN",
+                            "imagen": "actividades\/WJ4m7a2OTF6gtHnsQoP0Mifud0Fu5U5LNau9qBmq.png",
+                            "orden": 2
+                        },
+                        {
+                            "texto": "HOSPITAL",
+                            "zona": "MAN",
+                            "imagen": "actividades\/eFhU4HY6aONYj3saNkqBgJqWIf5E26M8WAVGwRIs.jpg",
+                            "orden": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 194,
+                    "titulo": "YA PROBADO, EXCELENTE SOPA DE LETRAS",
+                    "subtipo": "sopa",
+                    "instrucciones": "PROBANDO LA SOPITA",
+                    "sopa_de_letras": {
+                        "filas": 15,
+                        "columnas": 15,
+                        "mostrar_lista_palabras": 1,
+                        "palabras": [
+                            {
+                                "palabra": "WIFI",
+                                "encontrada": null
+                            },
+                            {
+                                "palabra": "ETHERNET",
+                                "encontrada": null
+                            },
+                            {
+                                "palabra": "amor",
+                                "encontrada": null
+                            },
+                            {
+                                "palabra": "MADURO",
+                                "encontrada": null
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 195,
+                    "titulo": "YA PROBADO, EXCELENTE CRUCIGRAMA",
+                    "subtipo": "crucigrama",
+                    "instrucciones": "YA PROBADO",
+                    "crucigrama": {
+                        "filas": 10,
+                        "columnas": 10,
+                        "palabras": [
+                            {
+                                "palabra": "wifi",
+                                "pista": "tecnología de comunicación inalámbrica basada en el estándar IEEE 802.11",
+                                "fila_inicio": 0,
+                                "col_inicio": 0,
+                                "direccion": "horizontal"
+                            },
+                            {
+                                "palabra": "amor",
+                                "pista": "MI AMOCHITO",
+                                "fila_inicio": 4,
+                                "col_inicio": 4,
+                                "direccion": "vertical"
+                            },
+                            {
+                                "palabra": "alma",
+                                "pista": "quizas existe",
+                                "fila_inicio": 4,
+                                "col_inicio": 4,
+                                "direccion": "horizontal"
+                            },
+                            {
+                                "palabra": "malo",
+                                "pista": "sdfsdf",
+                                "fila_inicio": 6,
+                                "col_inicio": 7,
+                                "direccion": "vertical"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 196,
+                    "titulo": "YA PROBADO, EXCELENTE MEMORIAAA",
+                    "subtipo": "memoria",
+                    "instrucciones": "DESCUBRE LAS CARTAS",
+                    "memoria": {
+                        "filas": 5,
+                        "columnas": 5,
+                        "cartas": [
+                            {
+                                "contenido": "❤",
+                                "contenido_2": "❤",
+                                "pair_id": 1
+                            },
+                            {
+                                "contenido": "YONA",
+                                "contenido_2": "memoria\/SJgFU2r6T1VcZRU9KBOe7CId6fv8QmCLsjOgBcGN.jpg",
+                                "pair_id": 2
+                            },
+                            {
+                                "contenido": "YONA 2",
+                                "contenido_2": "memoria\/9mn8hLITYJa6sN2Jx6IN1hogfTDw3XEDUcMCpQ90.jpg",
+                                "pair_id": 3
+                            },
+                            {
+                                "contenido": "❤",
+                                "contenido_2": "memoria\/fBywIn7ArbYKssbhAZmRqRZ5fKt8aW7JBZxi5xst.png",
+                                "pair_id": 4
+                            },
+                            {
+                                "contenido": "LA TECNOLOGIA ES IMPORTANTE",
+                                "contenido_2": "TAMBIEN LO CREO",
+                                "pair_id": 5
+                            },
+                            {
+                                "contenido": "561265",
+                                "contenido_2": "❤",
+                                "pair_id": 6
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 209,
+                    "titulo": "YA PROBADO, EXCELENTE QUIZZZZ",
+                    "subtipo": "quiz",
+                    "instrucciones": null,
+                    "preguntas": [
+                        {
+                            "pregunta": "LA VIDA ES BELLA? TODO A TU CRITERIO REAL ??????",
+                            "tipo": "quiz",
+                            "explicacion": "NO LO CREO",
+                            "opciones": [
+                                {
+                                    "texto": "QUIZAS",
+                                    "correcta": false,
+                                    "explicacion": null
+                                },
+                                {
+                                    "texto": "SI TE ESFUERZAS",
+                                    "correcta": false,
+                                    "explicacion": null
+                                },
+                                {
+                                    "texto": "SI NO ERES SOCIALISTA",
+                                    "correcta": true,
+                                    "explicacion": null
+                                },
+                                {
+                                    "texto": "SI TE AMAS",
+                                    "correcta": false,
+                                    "explicacion": null
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "autoevaluacion": {
+                "id": 27,
+                "preguntas": [
+                    {
+                        "pregunta": "donde esta el amor",
+                        "tipo": "autoevaluacion",
+                        "explicacion": null,
+                        "opciones": [
+                            {
+                                "texto": "cerebro",
+                                "correcta": true
+                            },
+                            {
+                                "texto": "corazon",
+                                "correcta": false
+                            },
+                            {
+                                "texto": "pulmon",
+                                "correcta": false
+                            },
+                            {
+                                "texto": "alma",
+                                "correcta": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "titulo": "Transmisión de datos",
+            "objetivo": "En una red de computadoras, la transmisión de datos es el proceso mediante el cual la información viaja desde un dispositivo hasta otro. Este proceso permite el funcionamiento de servicios como el correo electrónico, la navegación por Internet o las videollamadas.",
+            "introduccion": "La transmisión de datos abarca todo el recorrido de la información: desde su generación, hasta su llegada al destino, ya sea por cable o por señales inalámbricas.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Canales",
+            "objetivo": "En la transmisión de datos, los canales de comunicación son los caminos por donde viaja la información desde un emisor hasta un receptor.",
+            "introduccion": "Comprender los diferentes tipos de canales y sus características es esencial para conocer cómo se comunican los dispositivos dentro de una red.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Modelo TCP\/IP",
+            "objetivo": "El modelo TCP\/IP es la arquitectura fundamental que permite la comunicación en redes como Internet.",
+            "introduccion": "En esta lección conocerás sus cuatro capas principales, sus funciones, y cómo se relacionan con la transmisión de datos en una red.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        },
+        {
+            "titulo": "Modelo OSI",
+            "objetivo": "El modelo OSI (Interconexión de Sistemas Abiertos) es un marco conceptual que estandariza las funciones de una red de telecomunicaciones.",
+            "introduccion": "El Modelo OSI es una referencia conceptual que permite entender cómo se comunican los dispositivos en una red, dividiendo este proceso en 7 capas.",
+            "refuerzo": null,
+            "bloques": null,
+            "actividades_refuerzo": [],
+            "autoevaluacion": null
+        }
+    ]
+}

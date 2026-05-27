@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns="http://www.imscp.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="ova_1" version="1.0" xsi:schemaLocation="http://www.imscp.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="org_1">
+    <organization identifier="org_1" title="Comunicación de Datos">
+      <item identifier="lec_1" identifierref="res_html" title="Tipos de redes">
+        <item identifier="act_192" identifierref="res_html" title="dragdrop - Tipos de redes"/>
+        <item identifier="act_194" identifierref="res_html" title="sopa - Tipos de redes"/>
+        <item identifier="act_195" identifierref="res_html" title="crucigrama - Tipos de redes"/>
+        <item identifier="act_196" identifierref="res_html" title="memoria - Tipos de redes"/>
+        <item identifier="act_209" identifierref="res_html" title="quiz - Tipos de redes"/>
+      </item>
+      <item identifier="lec_2" identifierref="res_html" title="Transmisión de datos"/>
+      <item identifier="lec_21" identifierref="res_html" title="Canales"/>
+      <item identifier="lec_22" identifierref="res_html" title="Modelo TCP/IP"/>
+      <item identifier="lec_23" identifierref="res_html" title="Modelo OSI"/>
+    </organization>
+  </organizations>
+  <resources>
+    <resource xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" identifier="res_html" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="assets/images/actividades/eFhU4HY6aONYj3saNkqBgJqWIf5E26M8WAVGwRIs.jpg"/>
+      <file href="assets/images/actividades/fKkGkKEinb5Ezm6syk8KHcWvxxtAgkbUvcUA8dTa.jpg"/>
+      <file href="assets/images/actividades/P8Knp6bs7Frahal3vDmq1y37jehMFXrwAEhqPhWF.jpg"/>
+      <file href="assets/images/actividades/WJ4m7a2OTF6gtHnsQoP0Mifud0Fu5U5LNau9qBmq.png"/>
+      <file href="assets/images/memoria/9mn8hLITYJa6sN2Jx6IN1hogfTDw3XEDUcMCpQ90.jpg"/>
+      <file href="assets/images/memoria/fBywIn7ArbYKssbhAZmRqRZ5fKt8aW7JBZxi5xst.png"/>
+      <file href="assets/images/memoria/SJgFU2r6T1VcZRU9KBOe7CId6fv8QmCLsjOgBcGN.jpg"/>
+      <file href="assets/js/scorm-api.js"/>
+    </resource>
+  </resources>
+</manifest>

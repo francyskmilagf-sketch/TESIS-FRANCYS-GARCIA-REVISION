@@ -1,0 +1,11 @@
+{
+    "version": "1.0.0",
+    "autor": "Plataforma OVA Learning",
+    "tags": [
+        "educacion",
+        "redes"
+    ],
+    "licencia": "Todos los derechos reservados",
+    "descripcion": "La capa de red es el tercer nivel del modelo OSI y tiene como misión principal garantizar que los datos lleguen desde el dispositivo de origen hasta el dispositivo de destino, incluso cuando se encuentran en redes diferentes.",
+    "fecha_actualizacion": "2026-05-17"
+}
