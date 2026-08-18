@@ -9,6 +9,10 @@ class SopaPalabraSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('sopa_palabras')->count() > 0) {
+            return;
+        }
+
         DB::table('sopa_palabras')->insert([
             ['id' => 647, 'sopa_id' => 8, 'palabra' => 'WIFI', 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],
             ['id' => 648, 'sopa_id' => 8, 'palabra' => 'ETHERNET', 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],

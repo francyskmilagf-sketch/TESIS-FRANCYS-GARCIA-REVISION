@@ -5,17 +5,18 @@ namespace Tests\Feature;
 use App\Models\Leccion;
 use App\Models\Ova;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class StudentProgressCalculationTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->artisan('migrate');
     }
 
     public function test_student_without_ovas_has_zero_progress(): void

@@ -25,7 +25,7 @@ class LeccionController extends Controller
         $user = auth()->user();
 
         // Si no hay usuario autenticado, denegar acceso
-        if (!$user) {
+        if (! $user) {
             return false;
         }
 
@@ -37,7 +37,7 @@ class LeccionController extends Controller
         // Si es estudiante, verificar que tenga asignado el OVA
         if ($user->role === 'estudiante') {
             $ova = $leccion->ova;
-            if (!$ova) {
+            if (! $ova) {
                 return false;
             }
 
@@ -55,10 +55,7 @@ class LeccionController extends Controller
 
     public function index($ovaId)
     {
-        $ova = Ova::findOrFail($ovaId);
-        $lecciones = $ova->lecciones;
-
-        return view('profesor.lecciones.index', compact('ova', 'lecciones'));
+        return redirect()->route('profesor.ova.show', $ovaId);
     }
 
     public function create($ovaId)
@@ -178,7 +175,7 @@ class LeccionController extends Controller
         }
 
         // 5️⃣ Redirigir con éxito
-        return redirect()->route('profesor.ova.lecciones.index', $ova->id)
+        return redirect()->route('profesor.ova.show', $ova->id)
             ->with('success', 'Lección creada correctamente.');
     }
 
@@ -836,9 +833,20 @@ class LeccionController extends Controller
         }
 
         return redirect()
-            ->route('profesor.ova.lecciones.edit', [$ovaId, $leccion->id])
+            ->route('profesor.ova.show', $ovaId)
             ->with('success', 'Lección y autoevaluación actualizadas correctamente.');
 
+    }
+
+    public function uploadImagen(Request $request)
+    {
+        $request->validate([
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+        ]);
+
+        $path = $request->file('imagen')->store('lecciones', 'public');
+
+        return response()->json(['url' => $path]);
     }
 
     public function destroy($ovaId, $leccionId)
@@ -855,7 +863,7 @@ class LeccionController extends Controller
 
         $leccion->delete();
 
-        return redirect()->route('profesor.ova.lecciones.index', $ovaId)
+        return redirect()->route('profesor.ova.show', $ovaId)
             ->with('success', 'Lección eliminada correctamente.');
     }
 
@@ -877,7 +885,7 @@ class LeccionController extends Controller
         }
 
         $ova = $leccion->ova;
-        $progreso = $ova->progreso(auth()->id() ?? 1);
+        $progreso = $ova->progresoReal(auth()->id() ?? 1);
         $escenarios = $leccion->escenarios ?? [];
         $modo = 'profesor';
 
@@ -1063,7 +1071,7 @@ class LeccionController extends Controller
     public function showPreview($ovaId, $leccionId, $actividadId)
     {
         $user = auth()->user();
-        
+
         // Si es profesor o admin, permitir acceso directamente
         if ($user && in_array($user->role, ['profesor', 'admin'])) {
             // Cargar la lección con todas las relaciones de actividades necesarias
@@ -1079,7 +1087,7 @@ class LeccionController extends Controller
             // Obtener la correcta actividad
             $actividad = $leccion->actividadesRefuerzo->firstWhere('id', $actividadId);
 
-            if (!$actividad) {
+            if (! $actividad) {
                 abort(404, 'Actividad no encontrada');
             }
 
@@ -1114,12 +1122,12 @@ class LeccionController extends Controller
             'actividadesRefuerzo.preguntas.opciones',
         ])->findOrFail($leccionId);
 
-        if (!$this->validarAccesoEstudiante($leccion)) {
+        if (! $this->validarAccesoEstudiante($leccion)) {
             abort(403, 'No tienes permiso para acceder a esta actividad.');
         }
 
         $actividad = $leccion->actividadesRefuerzo->firstWhere('id', $actividadId);
-        if (!$actividad) {
+        if (! $actividad) {
             abort(404, 'Actividad no encontrada');
         }
 

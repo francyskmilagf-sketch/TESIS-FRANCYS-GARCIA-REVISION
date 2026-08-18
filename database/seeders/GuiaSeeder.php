@@ -9,6 +9,10 @@ class GuiaSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('guias')->count() > 0) {
+            return;
+        }
+
         DB::table('guias')->insert([
             [
                 'id' => 1,

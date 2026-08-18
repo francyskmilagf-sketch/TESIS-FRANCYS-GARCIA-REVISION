@@ -9,6 +9,10 @@ class OpcionSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('opciones')->count() > 0) {
+            return;
+        }
+
         DB::table('opciones')->insert([
             ['id' => 793, 'pregunta_id' => 33, 'texto' => 'cerebro', 'correcta' => 1, 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],
             ['id' => 794, 'pregunta_id' => 33, 'texto' => 'corazon', 'correcta' => 0, 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],

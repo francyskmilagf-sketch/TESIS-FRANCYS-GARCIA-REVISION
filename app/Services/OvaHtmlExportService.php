@@ -7,6 +7,7 @@ use App\Models\Ova;
 class OvaHtmlExportService
 {
     private const FONTS_URL = 'https://fonts.bunny.net/css?family=orbitron:400,500,600,700|space-grotesk:300,400,500,600,700&display=swap';
+
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'bmp', 'ico'];
 
     public function export(Ova $ova, string $cssSource = 'auto'): string
@@ -22,16 +23,16 @@ class OvaHtmlExportService
     {
         $html = $this->export($ova, $cssSource);
 
-        $exportDir = storage_path('exports/ova-' . $ova->id);
+        $exportDir = storage_path('exports/ova-'.$ova->id);
         $this->createDir($exportDir);
-        $this->createDir($exportDir . '/assets/images');
-        $this->createDir($exportDir . '/assets/files');
+        $this->createDir($exportDir.'/assets/images');
+        $this->createDir($exportDir.'/assets/files');
 
         $assetPaths = $this->collectAssetPaths($ova, $html);
 
         foreach ($assetPaths as $fullPath => $relativePath) {
-            $sourcePath = public_path('storage/' . $relativePath);
-            if (!file_exists($sourcePath)) {
+            $sourcePath = public_path('storage/'.$relativePath);
+            if (! file_exists($sourcePath)) {
                 continue;
             }
 
@@ -39,21 +40,21 @@ class OvaHtmlExportService
             $isImage = in_array($extension, self::IMAGE_EXTENSIONS, true);
             $assetsSubdir = $isImage ? 'assets/images' : 'assets/files';
 
-            $targetDir = $exportDir . '/' . $assetsSubdir;
+            $targetDir = $exportDir.'/'.$assetsSubdir;
             $subdir = dirname($relativePath);
             if ($subdir !== '.') {
-                $targetDir .= '/' . $subdir;
+                $targetDir .= '/'.$subdir;
                 $this->createDir($targetDir);
             }
 
-            copy($sourcePath, $targetDir . '/' . basename($relativePath));
+            copy($sourcePath, $targetDir.'/'.basename($relativePath));
 
-            $html = str_replace($fullPath, $assetsSubdir . '/' . $relativePath, $html);
+            $html = str_replace($fullPath, $assetsSubdir.'/'.$relativePath, $html);
         }
 
         $html = str_replace("'/storage/' + ", "'assets/images/' + ", $html);
 
-        $path = $exportDir . '/index.html';
+        $path = $exportDir.'/index.html';
         file_put_contents($path, $html);
 
         return $path;
@@ -65,15 +66,15 @@ class OvaHtmlExportService
 
         preg_match_all('/\/storage\/([^\s"\'<>]+)/', $html, $matches);
         foreach ($matches[1] as $path) {
-            $paths['/storage/' . $path] = $path;
+            $paths['/storage/'.$path] = $path;
         }
 
         foreach ($ova->lecciones as $leccion) {
             foreach ($leccion->actividadesRefuerzo as $actividad) {
                 foreach ($actividad->dragdropItems as $item) {
                     if ($item->imagen) {
-                        $path = 'actividades/' . $item->imagen;
-                        $paths['/storage/' . $path] = $path;
+                        $path = 'actividades/'.$item->imagen;
+                        $paths['/storage/'.$path] = $path;
                     }
                 }
 
@@ -81,7 +82,7 @@ class OvaHtmlExportService
                     foreach ($actividad->memoria->cartas as $carta) {
                         foreach ([$carta->contenido, $carta->contenido_2] as $content) {
                             if ($content && preg_match('/\.(jpeg|jpg|gif|png)$/i', $content)) {
-                                $paths['/storage/' . $content] = $content;
+                                $paths['/storage/'.$content] = $content;
                             }
                         }
                     }
@@ -94,7 +95,7 @@ class OvaHtmlExportService
                     : (string) $leccion->bloques;
                 preg_match_all('/\/storage\/([^\s"\'<>]+)/', $bloquesHtml, $blockMatches);
                 foreach ($blockMatches[1] as $path) {
-                    $paths['/storage/' . $path] = $path;
+                    $paths['/storage/'.$path] = $path;
                 }
             }
         }
@@ -106,8 +107,8 @@ class OvaHtmlExportService
     {
         $folderPath = $this->exportToFile($ova, $cssSource);
         $exportDir = dirname($folderPath);
-        $zipName = 'ova-' . $ova->id . '.ova.zip';
-        $zipPath = dirname($exportDir) . '/' . $zipName;
+        $zipName = 'ova-'.$ova->id.'.ova.zip';
+        $zipPath = dirname($exportDir).'/'.$zipName;
 
         $zip = new \ZipArchive;
         if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
@@ -120,7 +121,7 @@ class OvaHtmlExportService
         );
 
         foreach ($files as $file) {
-            $relativePath = basename($exportDir) . '/' . substr($file->getPathname(), strlen($exportDir) + 1);
+            $relativePath = basename($exportDir).'/'.substr($file->getPathname(), strlen($exportDir) + 1);
             $zip->addFile($file->getPathname(), $relativePath);
         }
 
@@ -131,7 +132,7 @@ class OvaHtmlExportService
 
     private function createDir(string $path): void
     {
-        if (!is_dir($path)) {
+        if (! is_dir($path)) {
             mkdir($path, 0755, true);
         }
     }
@@ -168,16 +169,16 @@ class OvaHtmlExportService
 
     private function injectCdnStyles(string $html): string
     {
-        $fontStyle = "@import url('" . self::FONTS_URL . "');\n";
+        $fontStyle = "@import url('".self::FONTS_URL."');\n";
         $tailwindConfig = $this->extractTailwindConfigForCdn();
         $cdnScript = '<script src="https://cdn.tailwindcss.com"></script>';
 
         $html = str_replace(
             '</head>',
             "<style>\n{$fontStyle}\n</style>\n"
-            . "<script>{$tailwindConfig}</script>\n"
-            . "{$cdnScript}\n"
-            . "</head>",
+            ."<script>{$tailwindConfig}</script>\n"
+            ."{$cdnScript}\n"
+            .'</head>',
             $html
         );
 
@@ -194,32 +195,32 @@ class OvaHtmlExportService
 
     private function readCompiledCss(): string
     {
-        $content = "@import url('" . self::FONTS_URL . "');\n\n";
+        $content = "@import url('".self::FONTS_URL."');\n\n";
 
         $manifestPath = public_path('build/manifest.json');
-        if (!file_exists($manifestPath)) {
+        if (! file_exists($manifestPath)) {
             throw new \RuntimeException(
                 "No se encontró el build de Vite en public/build/.\n"
-                . "Ejecuta 'npm run build' primero.\n"
-                . "El modo 'auto' usa CDN como fallback cuando no hay build."
+                ."Ejecuta 'npm run build' primero.\n"
+                ."El modo 'auto' usa CDN como fallback cuando no hay build."
             );
         }
 
         $manifest = json_decode(file_get_contents($manifestPath), true);
         $cssEntry = $manifest['resources/css/app.css'] ?? null;
 
-        if (!$cssEntry || !isset($cssEntry['file'])) {
+        if (! $cssEntry || ! isset($cssEntry['file'])) {
             throw new \RuntimeException(
                 "No se encontró resources/css/app.css en el manifest de Vite.\n"
-                . "Verifica que 'npm run build' se haya ejecutado correctamente."
+                ."Verifica que 'npm run build' se haya ejecutado correctamente."
             );
         }
 
-        $cssPath = public_path('build/' . $cssEntry['file']);
-        if (!file_exists($cssPath)) {
+        $cssPath = public_path('build/'.$cssEntry['file']);
+        if (! file_exists($cssPath)) {
             throw new \RuntimeException(
                 "Archivo CSS compilado no encontrado: {$cssPath}\n"
-                . "Ejecuta 'npm run build' nuevamente."
+                ."Ejecuta 'npm run build' nuevamente."
             );
         }
 
@@ -231,7 +232,7 @@ class OvaHtmlExportService
     private function extractTailwindConfigForCdn(): string
     {
         $configPath = base_path('tailwind.config.js');
-        if (!file_exists($configPath)) {
+        if (! file_exists($configPath)) {
             return 'tailwind.config = { theme: { extend: {} } };';
         }
 

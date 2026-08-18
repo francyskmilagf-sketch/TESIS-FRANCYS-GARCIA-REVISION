@@ -28,8 +28,7 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Space Grotesk', ...defaultTheme.fontFamily.sans],
-                display: ['Orbitron', 'system-ui'],
+                sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
             },
         },
     },

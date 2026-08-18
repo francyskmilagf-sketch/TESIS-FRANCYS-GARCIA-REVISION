@@ -6,9 +6,12 @@ use App\Models\Actividades\ActividadRefuerzo;
 use App\Models\Autoevaluacion\Autoevaluacion;
 use App\Models\Autoevaluacion\Opcion as AutoevaluacionOpcion;
 use App\Models\Autoevaluacion\Pregunta as AutoevaluacionPregunta;
+use App\Models\GlosarioTermino;
 use App\Models\Guia;
 use App\Models\Leccion;
 use App\Models\Ova;
+use App\Models\OvaEnlaceWeb;
+use App\Models\OvaReferencia;
 use Illuminate\Support\Facades\File;
 
 class OvaExportService
@@ -22,6 +25,10 @@ class OvaExportService
             'metadata' => $this->getMetadata($ova),
             'ova' => $this->serializeOva($ova),
             'lecciones' => $this->serializeLecciones($ova->lecciones),
+            'glosario' => $this->serializeGlosario($ova),
+            'enlaces_web' => $this->serializeEnlacesWeb($ova),
+            'referencias' => $this->serializeReferencias($ova),
+            'creditos' => $this->serializeCreditos($ova),
         ];
 
         if ($validate) {
@@ -39,7 +46,7 @@ class OvaExportService
     private function getValidator(): OvaSchemaValidator
     {
         if (! $this->schemaValidator) {
-            $this->schemaValidator = new OvaSchemaValidator();
+            $this->schemaValidator = new OvaSchemaValidator;
         }
 
         return $this->schemaValidator;
@@ -244,6 +251,54 @@ class OvaExportService
                 })->toArray(),
             ];
         })->toArray();
+    }
+
+    private function serializeReferencias(Ova $ova): array
+    {
+        return $ova->referencias->map(function (OvaReferencia $ref) {
+            return [
+                'tipo_fuente' => $ref->tipo_fuente,
+                'referencia_apa' => $ref->referencia_apa,
+            ];
+        })->toArray();
+    }
+
+    private function serializeEnlacesWeb(Ova $ova): array
+    {
+        return $ova->enlacesWeb->map(function (OvaEnlaceWeb $enlace) {
+            return [
+                'titulo' => $enlace->titulo,
+                'url' => $enlace->url,
+                'descripcion' => $enlace->descripcion,
+            ];
+        })->toArray();
+    }
+
+    private function serializeGlosario(Ova $ova): array
+    {
+        return $ova->glosarioTerminos->map(function (GlosarioTermino $termino) {
+            return [
+                'termino' => $termino->termino,
+                'definicion' => $termino->definicion,
+            ];
+        })->toArray();
+    }
+
+    private function serializeCreditos(Ova $ova): ?array
+    {
+        $credito = $ova->creditos;
+
+        if (! $credito) {
+            return null;
+        }
+
+        return [
+            'tesista' => $credito->tesista,
+            'asesor_academico' => $credito->asesor_academico,
+            'asesor_contenido' => $credito->asesor_contenido,
+            'anio_produccion' => $credito->anio_produccion,
+            'derechos_reservados' => $credito->derechos_reservados,
+        ];
     }
 
     private function serializeAutoevaluacion(?Autoevaluacion $autoevaluacion): ?array

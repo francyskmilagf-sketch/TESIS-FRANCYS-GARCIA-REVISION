@@ -9,7 +9,10 @@ class LeccionSeeder extends Seeder
 {
     public function run(): void
     {
-        $now = '2025-12-08 03:35:09';
+        if (DB::table('leccions')->count() > 0) {
+            return;
+        }
+
         DB::table('leccions')->insert([
             ['id' => 1, 'ova_id' => 1, 'titulo' => 'Tipos de redes', 'objetivo' => 'En el mundo actual, donde la conectividad es fundamental para el trabajo, la educación y la vida cotidiana, las redes de datos son el eje central de la comunicación digital. Esta lección te introduce a los diferentes tipos de redes que permiten esta conexión, desde las pequeñas redes locales hasta las que abarcan todo el planeta.', 'introduccion' => 'Una red informática, también conocida como red de comunicaciones de datos o red de computadoras, es la interconexión de distintos sistemas informáticos a través de una serie de dispositivos de telecomunicaciones y un medio físico (alámbrico o inalámbrico).', 'created_at' => '2025-09-20 04:17:55', 'updated_at' => '2025-12-30 05:24:52'],
             ['id' => 2, 'ova_id' => 1, 'titulo' => 'Transmisión de datos', 'objetivo' => 'En una red de computadoras, la transmisión de datos es el proceso mediante el cual la información viaja desde un dispositivo hasta otro. Este proceso permite el funcionamiento de servicios como el correo electrónico, la navegación por Internet o las videollamadas.', 'introduccion' => 'La transmisión de datos abarca todo el recorrido de la información: desde su generación, hasta su llegada al destino, ya sea por cable o por señales inalámbricas.', 'created_at' => '2025-10-12 18:34:18', 'updated_at' => '2025-10-12 18:34:18'],
@@ -32,7 +35,7 @@ class LeccionSeeder extends Seeder
             ['id' => 37, 'ova_id' => 5, 'titulo' => 'Capa de sesión', 'objetivo' => 'La capa de sesión es el quinto nivel del modelo OSI y su función principal es administrar el diálogo entre aplicaciones.', 'introduccion' => '', 'created_at' => '2025-12-04 05:34:14', 'updated_at' => '2025-12-04 05:34:14'],
             ['id' => 38, 'ova_id' => 5, 'titulo' => 'Capa de presentación', 'objetivo' => 'La capa de presentación es el sexto nivel del modelo OSI y su función principal es actuar como un intérprete entre las aplicaciones y la red.', 'introduccion' => '', 'created_at' => '2025-12-04 05:35:20', 'updated_at' => '2025-12-04 05:35:20'],
             ['id' => 39, 'ova_id' => 5, 'titulo' => 'Capa de aplicación', 'objetivo' => 'La capa de aplicación es el séptimo y último nivel del modelo OSI, y el más cercano al usuario.', 'introduccion' => '', 'created_at' => '2025-12-04 05:35:57', 'updated_at' => '2025-12-04 05:35:57'],
-            ['id' => 43, 'ova_id' => 1, 'titulo' => 'PRUEBA', 'objetivo' => 'PRUEBA', 'introduccion' => 'PRUEBA', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 43, 'ova_id' => 1, 'titulo' => 'PRUEBA', 'objetivo' => 'PRUEBA', 'introduccion' => 'PRUEBA', 'created_at' => '2026-01-16 03:46:17', 'updated_at' => '2026-01-16 03:46:17'],
             ['id' => 44, 'ova_id' => 1, 'titulo' => 'NUEVA NUEVA PARA PROBAR', 'objetivo' => 'PROBAR QUE EL CODIGO FUNCIONE AL PELO', 'introduccion' => 'PROBANDO QUE TAL ESTÁ FUNCIONANDO EL CREATE', 'created_at' => '2026-01-16 03:46:17', 'updated_at' => '2026-01-16 03:46:17'],
             ['id' => 55, 'ova_id' => 1, 'titulo' => 'PRUEBA CRUCI', 'objetivo' => '', 'introduccion' => '', 'created_at' => '2026-01-17 04:58:11', 'updated_at' => '2026-01-17 04:58:11'],
         ]);

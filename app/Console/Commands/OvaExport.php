@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Ova;
 use App\Services\OvaExportService;
 use App\Services\OvaHtmlExportService;
-use App\Services\OvaSchemaValidator;
 use Illuminate\Console\Command;
 
 class OvaExport extends Command
@@ -22,13 +21,13 @@ class OvaExport extends Command
         $format = $this->option('format');
         $cssSource = $this->option('css');
 
-        if (!in_array($format, ['json', 'html', 'scorm'], true)) {
+        if (! in_array($format, ['json', 'html', 'scorm'], true)) {
             $this->error("Invalid format '{$format}'. Use 'json', 'html' or 'scorm'.");
 
             return 1;
         }
 
-        if ($format === 'html' && !in_array($cssSource, ['auto', 'build', 'cdn'], true)) {
+        if ($format === 'html' && ! in_array($cssSource, ['auto', 'build', 'cdn'], true)) {
             $this->error("Invalid css source '{$cssSource}'. Use 'auto', 'build' or 'cdn'.");
 
             return 1;

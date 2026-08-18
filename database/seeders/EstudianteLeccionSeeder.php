@@ -9,6 +9,10 @@ class EstudianteLeccionSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('estudiante_leccion')->count() > 0) {
+            return;
+        }
+
         DB::table('estudiante_leccion')->insert([
             ['id' => 53, 'user_id' => 3, 'leccion_id' => 55, 'completed_at' => '2026-04-28 01:57:38', 'nota' => 12.00, 'created_at' => '2026-05-01 01:57:38', 'updated_at' => '2026-05-03 01:57:38'],
             ['id' => 54, 'user_id' => 3, 'leccion_id' => 28, 'completed_at' => '2026-05-03 01:57:38', 'nota' => 20.00, 'created_at' => '2026-04-07 01:57:38', 'updated_at' => '2026-05-03 01:57:38'],

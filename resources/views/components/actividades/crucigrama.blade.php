@@ -80,23 +80,23 @@ $crosswordData = [
 * { box-sizing: border-box; }
 .crossword-wrapper { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
 .crossword-container { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; max-width: 1100px; }
-.grid { display: grid; gap: 1px; background-color: #333; width: clamp(280px, 85vmin, 550px); aspect-ratio: 1/1; border-radius: 4px; overflow: hidden; }
+.grid { display: grid; gap: 1px; background-color: #111827; width: clamp(280px, 85vmin, 550px); aspect-ratio: 1/1; border-radius: 4px; overflow: hidden; }
 .cell { background-color: white; position: relative; display: flex; justify-content: center; align-items: center; }
 .cell.empty { background-color: #424242; }
 .cell input { width: 100%; height: 100%; text-align: center; font-size: clamp(0.7em, 4vmin, 1.6em); border: none; background: transparent; outline: none; text-transform: uppercase; }
-.cell .clue-number { position: absolute; top: 2px; left: 3px; font-size: clamp(0.45em, 1.8vmin, 0.7em); color: #555; font-weight: 600; pointer-events: none;  }
+.cell .clue-number { position: absolute; top: 2px; left: 3px; font-size: clamp(0.45em, 1.8vmin, 0.7em); color: #374151; font-weight: 600; pointer-events: none;  }
 .cell.correct input { color: #155724; background-color: #d4edda; font-weight: bold; }
 .cell.incorrect input { color: #721c24; background-color: #f8d7da; }
 .cell.focused-word { background-color: #fff3cd; }
-.cell.current-cell { box-shadow: inset 0 0 0 2.5px #007bff; }
+.cell.current-cell { box-shadow: inset 0 0 0 2.5px #6600FF; }
 
 .clues-container { display: flex; flex-direction: column; gap: 20px; flex-grow: 1; min-width: 280px; }
 .clues-box { padding: 18px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow-y: auto; }
-.clues-box h2 { margin-top: 0; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 12px; color: #0d47a1; }
+.clues-box h2 { margin-top: 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 12px; color: #6600FF; }
 .clues-box ul { list-style-type: none; margin:0; padding:0; }
 .clues-box li { margin-bottom: 8px; cursor: pointer; padding: 8px 10px; border-radius: 4px; transition: 0.15s; }
 .clues-box li:hover { background-color: #e9ecef; }
-.clues-box li.active-clue { font-weight: 600; color: #0056b3; background-color: #cfe2ff; }
+.clues-box li.active-clue { font-weight: 600; color: #4a00cc; background-color: #ede5ff; }
 
 .controls { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .controls button { padding: 10px 18px; font-size: 0.9em; cursor: pointer; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #495057; }

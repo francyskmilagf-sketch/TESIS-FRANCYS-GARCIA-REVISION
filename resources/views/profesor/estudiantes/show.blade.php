@@ -1,125 +1,233 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Ficha Académica: {{ $estudiante->name }}
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
+            Perfil del Estudiante
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
+        <div class="mb-4">
+            <a href="{{ route('profesor.estudiantes.index') }}" class="btn-secondary">&larr; Volver a Gestión de Estudiantes</a>
+        </div>
+        <p class="mt-2 mb-6 text-gray-900 font-sans">{{ $estudiante->name }} — Vista del Profesor</p>
 
-        {{-- Menú lateral del profesor --}}
-        
+        @if(session('success'))
+            <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        {{-- Contenido principal --}}
-        <main class="flex-1 p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-            {{-- Ficha académica --}}
-            <div class="bg-white shadow rounded p-6 space-y-6">
+            {{-- Columna izquierda: Foto + datos básicos --}}
+            <div class="lg:col-span-1 space-y-6">
 
-                {{-- Información básica --}}
-                <div class="grid grid-cols-2 gap-4">
-                    <div><strong>Nombre:</strong> {{ $estudiante->name }}</div>
-                    <div><strong>Email:</strong> {{ $estudiante->email }}</div>
-                    <div><strong>Matrícula:</strong> {{ $estudiante->matricula ?? 'N/A' }}</div>
-                    <div><strong>Grupo:</strong> {{ $estudiante->grupo ?? 'N/A' }}</div>
-                </div>
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Foto de Perfil</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        <div class="flex flex-col items-center">
+                            @if($estudiante->profile_photo_path)
+                                <img src="{{ Storage::url($estudiante->profile_photo_path) }}"
+                                     alt="{{ $estudiante->name }}"
+                                     class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-primary-100">
+                            @else
+                                <div class="w-32 h-32 rounded-full bg-primary-100 flex items-center justify-center mb-4 border-4 border-primary-200">
+                                    <span class="text-4xl font-bold text-primary-600">{{ substr($estudiante->name, 0, 1) }}</span>
+                                </div>
+                            @endif
+                            <span class="inline-flex px-3 py-1 text-xs font-semibold rounded-full
+                                {{ ($estudiante->estado ?? 'activo') == 'activo' ? 'bg-green-100 text-green-800' : (($estudiante->estado ?? '') == 'pendiente' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800') }}">
+                                {{ ucfirst($estudiante->estado ?? 'Activo') }}
+                            </span>
+                        </div>
+                    </div>
+                </x-dashboard.card>
 
-                {{-- OVAs asignados --}}
-                <div>
-                    <h3 class="font-semibold text-lg mb-2">OVAs Inscritos</h3>
-                    @if($estudiante->ovas->count() > 0)
-                        <ul class="space-y-2">
-                            @foreach($estudiante->ovas as $ova)
-                                <li class="p-2 border rounded">
-                                    <div class="flex justify-between items-center">
-                                        <span class="font-semibold">{{ $ova->titulo }}</span>
-                                        <span class="text-sm text-gray-600">{{ $ova->progreso_estudiante ?? 0 }}%</span>
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Información General</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Nombre Completo</label>
+                            <p class="mt-1 text-gray-900 font-sans">{{ $estudiante->name }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Correo Electrónico</label>
+                            <p class="mt-1 text-gray-900 font-sans">{{ $estudiante->email }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Matrícula</label>
+                            <p class="mt-1 text-gray-900 font-sans">{{ $estudiante->matricula ?? 'N/A' }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Grupo</label>
+                            <p class="mt-1 text-gray-900 font-sans">{{ $estudiante->grupo ?? 'N/A' }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Última Conexión</label>
+                            <p class="mt-1 text-gray-900 font-sans">{{ $estudiante->last_login_at ? $estudiante->last_login_at->format('d/m/Y H:i') : 'Nunca' }}</p>
+                        </div>
+                    </div>
+                </x-dashboard.card>
+
+            </div>
+
+            {{-- Columna derecha: Estadísticas, OVAs, Calificaciones, Comentarios --}}
+            <div class="lg:col-span-2 space-y-6">
+
+                {{-- Resumen / Estadísticas --}}
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Resumen Académico</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-primary-50 rounded-lg p-4 text-center">
+                                <p class="text-2xl font-bold text-primary-600">{{ $progresoGlobal }}%</p>
+                                <p class="text-sm text-gray-600 font-sans">Progreso Global</p>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-4 text-center">
+                                <p class="text-2xl font-bold text-green-600">{{ $ovasCompletadas }}/{{ $totalOvas }}</p>
+                                <p class="text-sm text-gray-600 font-sans">OVAs Completados</p>
+                            </div>
+                            <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                <p class="text-2xl font-bold text-blue-600">{{ $totalLeccionesCompletadas }}/{{ $totalLecciones }}</p>
+                                <p class="text-sm text-gray-600 font-sans">Lecciones Completadas</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-lg p-4 text-center">
+                                <p class="text-2xl font-bold text-amber-600">{{ $promedioGlobal ?? '—' }}</p>
+                                <p class="text-sm text-gray-600 font-sans">Promedio General</p>
+                            </div>
+                        </div>
+                    </div>
+                </x-dashboard.card>
+
+                {{-- OVAs Asignados --}}
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">OVAs Asignados</h3>
+                            <a href="{{ route('profesor.estudiantes.asignar', $estudiante->id) }}"
+                               class="btn-info text-xs px-2 py-1">
+                                 + Asignar OVA
+                            </a>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        @if($estudiante->ovas->count() > 0)
+                            <div class="space-y-4">
+                                @foreach($estudiante->ovas as $ova)
+                                    <div class="border rounded-lg p-4">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <div>
+                                                <span class="font-semibold text-gray-900">{{ $ova->titulo }}</span>
+                                                <span class="text-sm text-gray-500 ml-2">{{ $ova->completadas }}/{{ $ova->total_lecciones }} lecciones</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                @if($ova->promedio !== null)
+                                                    <span class="text-sm font-semibold px-2 py-1 rounded
+                                                        {{ $ova->promedio >= 7 ? 'bg-green-100 text-green-800' : ($ova->promedio >= 5 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800') }}">
+                                                        Nota: {{ number_format($ova->promedio, 1) }}
+                                                    </span>
+                                                @endif
+                                                <span class="text-sm font-semibold text-primary-600">{{ $ova->progreso_estudiante }}%</span>
+                                            </div>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary-500 h-2.5 rounded-full transition-all" style="width: {{ $ova->progreso_estudiante }}%"></div>
+                                        </div>
                                     </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-3 mt-1">
-                                        <div class="bg-blue-500 h-3 rounded-full" style="width: {{ $ova->progreso_estudiante ?? 0 }}%"></div>
-                                    </div>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-600">El estudiante no está inscrito en ningún OVA.</p>
-                    @endif
-                </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="text-gray-600 font-sans">El estudiante no está inscrito en ningún OVA.</p>
+                        @endif
+                    </div>
+                </x-dashboard.card>
 
-                {{-- Últimas lecciones completadas --}}
-                <div>
-                    <h3 class="font-semibold text-lg mb-2">Últimas Lecciones Completadas</h3>
-                    @if($ultimasLecciones->count() > 0)
-                        <ul class="list-disc pl-6">
+                {{-- Últimas Lecciones Completadas --}}
+                @if($ultimasLecciones->count() > 0)
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Últimas Actividades</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        <ul class="divide-y divide-gray-100">
                             @foreach($ultimasLecciones as $leccion)
-                                <li>{{ $leccion->titulo }} (OVA: {{ $leccion->ova->titulo }})</li>
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-600">No hay lecciones completadas recientemente.</p>
-                    @endif
-                </div>
-
-                {{-- Notas / calificaciones --}}
-                <div>
-                    <h3 class="font-semibold text-lg mb-2">Notas / Calificaciones</h3>
-                    @if($estudiante->ovas->count() > 0)
-                        <ul class="space-y-1">
-                            @foreach($estudiante->ovas as $ova)
-                                <li>
-                                    <strong>{{ $ova->titulo }}:</strong> 
-                                    {{ $estudiante->nota($ova->id) ?? 'Sin calificación' }}
+                                <li class="py-3 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">{{ $leccion->titulo }}</p>
+                                        <p class="text-sm text-gray-500">OVA: {{ $leccion->ova->titulo }}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        @if($leccion->pivot->nota)
+                                            <span class="text-sm font-semibold
+                                                {{ $leccion->pivot->nota >= 7 ? 'text-green-600' : ($leccion->pivot->nota >= 5 ? 'text-yellow-600' : 'text-red-600') }}">
+                                                Nota: {{ number_format($leccion->pivot->nota, 1) }}
+                                            </span>
+                                        @endif
+                                        <p class="text-xs text-gray-400">{{ $leccion->pivot->completed_at ? \Carbon\Carbon::parse($leccion->pivot->completed_at)->format('d/m/Y H:i') : '' }}</p>
+                                    </div>
                                 </li>
                             @endforeach
                         </ul>
-                    @else
-                        <p class="text-gray-600">No hay calificaciones disponibles.</p>
-                    @endif
-                </div>
+                    </div>
+                </x-dashboard.card>
+                @endif
 
-                {{-- Comentarios / retroalimentación --}}
-                <div>
-                    <h3 class="font-semibold text-lg mb-2">Comentarios del Profesor</h3>
+                {{-- Comentarios --}}
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Comentarios del Profesor</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        @if($estudiante->comentarios->count() > 0)
+                            <div class="space-y-3 mb-4">
+                                @foreach($estudiante->comentarios as $comentario)
+                                    <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <span class="font-semibold text-sm text-gray-900">{{ $comentario->profesor->name }}</span>
+                                                <p class="mt-1 text-gray-700">{{ $comentario->contenido }}</p>
+                                            </div>
+                                            <span class="text-xs text-gray-400 whitespace-nowrap ml-2">{{ $comentario->created_at->format('d/m/Y') }}</span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <x-empty-state icon="users" title="No hay comentarios registrados" class="mb-4" />
+                        @endif
 
-                    @if($estudiante->comentarios->count() > 0)
-                        <ul class="space-y-1 mb-2">
-                            @foreach($estudiante->comentarios as $comentario)
-                                <li class="p-2 border rounded bg-gray-50">
-                                    <strong>{{ $comentario->profesor->name }}:</strong> {{ $comentario->contenido }}
-                                    <span class="text-sm text-gray-500">({{ $comentario->created_at->format('d/m/Y') }})</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-600">No hay comentarios registrados.</p>
-                    @endif
-                </div>
+                        <form action="{{ route('profesor.estudiantes.comentarios.store', $estudiante->id) }}" method="POST">
+                            @csrf
+                            <div class="space-y-3">
+                                <textarea name="contenido" rows="3"
+                                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                          placeholder="Escribe un comentario sobre el estudiante..." required></textarea>
+                                <button type="submit"
+                                        class="btn-primary">
+                                    Agregar Comentario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </x-dashboard.card>
 
-                {{-- Botones de acción --}}
-                <div class="mt-4 space-x-2">
-                    <a href="{{ route('profesor.estudiantes.asignar', $estudiante->id) }}" 
-                       class="inline-block bg-green-500 hover:bg-green-600 text-black px-4 py-2 rounded">
-                       Asignar OVA
-                    </a>
-                    <a href="{{ route('profesor.estudiantes.index') }}" 
-                       class="inline-block bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
-                       Volver a Gestión de Estudiantes
-                    </a>
-                </div>
             </div>
-
-            {{-- Formulario para nuevo comentario --}}
-            <div class="bg-white shadow rounded p-6 mt-6">
-                <h3 class="font-semibold text-lg mb-2">Agregar Comentario</h3>
-                <form action="{{ route('profesor.estudiantes.comentarios.store', $estudiante->id) }}" method="POST">
-                    @csrf
-                    <textarea name="contenido" rows="3" class="w-full border rounded p-2" placeholder="Escribe tu comentario..." required></textarea>
-                    <button type="submit" class="mt-2 bg-blue-500 hover:bg-blue-600 text-black px-4 py-2 rounded">
-                        Guardar
-                    </button>
-                </form>
-            </div>
-
-        </main>
+        </div>
     </div>
 </x-app-layout>

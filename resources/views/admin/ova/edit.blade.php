@@ -1,13 +1,12 @@
 <x-app-layout>
+
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Editar OVA: {{ $ova->titulo }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow rounded-lg p-6">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
                 <form action="{{ route('admin.ova.update', $ova->id) }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -47,16 +46,14 @@
                     <!-- Botones -->
                     <div class="flex space-x-4">
                         <button type="submit"
-                                class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg">
+                                class="btn-primary">
                             Actualizar OVA
                         </button>
                         <a href="{{ route('admin.ova.index') }}"
-                           class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">
+                           class="btn-secondary">
                             Cancelar
                         </a>
                     </div>
                 </form>
-            </div>
-        </div>
     </div>
 </x-app-layout>

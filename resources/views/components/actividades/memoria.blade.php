@@ -29,8 +29,8 @@
     text-align: center;
 }
 
-h1 { margin-bottom: 10px; color: #333; }
-p { margin-bottom: 15px; color: #555; }
+h1 { margin-bottom: 10px; color: #111827; }
+p { margin-bottom: 15px; color: #374151; }
 
 #game-board {
     display: grid;
@@ -61,29 +61,29 @@ p { margin-bottom: 15px; color: #555; }
     font-size: 2em; border-radius: 8px;
 }
 
-.card-front { background-color: #2196f3; color: #fff; }
-.card-back { background-color: #4CAF50; color: #fff; transform: rotateY(180deg); }
-.card.matched .card-front, .card.matched .card-back { background-color: #9e9e9e; }
+.card-front { background-color: #6600FF; color: #fff; }
+.card-back { background-color: #10b981; color: #fff; transform: rotateY(180deg); }
+.card.matched .card-front, .card.matched .card-back { background-color: #6b7280; }
 
 #reset-button {
-    background-color: #4CAF50;
+    background-color: #6600FF;
     color: white;
     padding: 10px 20px;
     border: none; border-radius: 5px;
     cursor: pointer; font-size: 1em; margin-top: 15px;
     transition: background-color 0.3s ease;
 }
-#reset-button:hover { background-color: #45a049; }
+#reset-button:hover { background-color: #4a00cc; }
 
 #check-memory {
-    background-color: #4CAF50;
+    background-color: #6600FF;
     color: white;
     padding: 10px 20px;
     border: none; border-radius: 5px;
     cursor: pointer; font-size: 1em; margin-top: 15px;
     transition: background-color 0.3s ease;
 }
-#check-memory:hover { background-color: #45a049; }
+#check-memory:hover { background-color: #4a00cc; }
 </style>
 
 <script>

@@ -1,32 +1,26 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Estudiantes asignados a {{ $ova->titulo }}
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-
-        {{-- Menú lateral del estudiante --}}
-        
-
-        {{-- Contenido principal --}}
-        <main class="flex-1 p-6">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
 
             {{-- Botones superiores --}}
             <div class="mb-4 flex flex-wrap gap-2">
                 <a href="{{ route('profesor.dashboard') }}" 
-                   class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded">
-                    ← Volver al Dashboard
+                   class="btn-secondary">
+                    &larr; Volver al Dashboard
                 </a>
 
                 <a href="{{ route('profesor.ova.index') }}" 
-                   class="bg-blue-500 hover:bg-blue-600 text-black font-bold py-2 px-4 rounded">
+                   class="btn-primary">
                     Ver todos los OVAs
                 </a>
 
-                <a href="#" 
-                   class="bg-green-500 hover:bg-green-600 text-black font-bold py-2 px-4 rounded">
+                <a href="{{ route('profesor.ova.estudiantes.descargar', $ova->id) }}" 
+                   class="btn-success">
                     Descargar lista
                 </a>
             </div>
@@ -42,11 +36,11 @@
                                 {{-- Botones por estudiante --}}
                                 <div class="flex gap-2">
                                     <a href="{{ route('profesor.estudiantes.show', $estudiante->id) }}" 
-                                       class="bg-purple-500 hover:bg-purple-600 text-black px-3 py-1 rounded text-sm">
+                                       class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-primary-700 hover:bg-primary-200">
                                        Ver perfil
                                     </a>
                                     <a href="{{ route('profesor.estudiantes.asignar', $estudiante->id) }}" 
-                                       class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm">
+                                       class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-blue-700 hover:bg-blue-200">
                                        Asignar OVA
                                     </a>
                                 </div>
@@ -54,11 +48,9 @@
                         @endforeach
                     </ul>
                 @else
-                    <p class="text-gray-500">No hay estudiantes asignados a este OVA.</p>
+                    <x-empty-state icon="users" title="No hay estudiantes asignados a este OVA" />
                 @endif
             </div>
-
-        </main>
     </div>
 </x-app-layout>
 

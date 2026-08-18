@@ -4,11 +4,20 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DragDropItemSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! Schema::hasTable('dragdrop_items')) {
+            return;
+        }
+
+        if (DB::table('dragdrop_items')->count() > 0) {
+            return;
+        }
+
         DB::table('dragdrop_items')->insert([
             ['id' => 39, 'actividad_refuerzo_id' => 192, 'texto' => 'biblioteca: conjunto de computadoras conjuntas en un mismo piso', 'zona' => 'LAN', 'imagen' => 'actividades/fKkGkKEinb5Ezm6syk8KHcWvxxtAgkbUvcUA8dTa.jpg', 'orden' => 0, 'created_at' => '2025-12-30 05:24:53', 'updated_at' => '2026-01-05 03:28:47'],
             ['id' => 40, 'actividad_refuerzo_id' => 192, 'texto' => 'gobierno: varios edificios juntos que permiten el desarrollo de diferentes areas del gobierno.', 'zona' => 'MAN', 'imagen' => 'actividades/P8Knp6bs7Frahal3vDmq1y37jehMFXrwAEhqPhWF.jpg', 'orden' => 1, 'created_at' => '2025-12-30 05:24:53', 'updated_at' => '2026-01-05 02:45:08'],

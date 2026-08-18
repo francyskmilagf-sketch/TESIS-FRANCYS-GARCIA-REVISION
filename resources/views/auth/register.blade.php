@@ -8,7 +8,7 @@
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=orbitron:400,500,600,700|space-grotesk:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=space-grotesk:300,400,500,600,700&display=swap" rel="stylesheet">
     
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -36,13 +36,13 @@
                 <!-- Logo -->
                 <div class="mb-8">
                     <div class="w-24 h-24 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/20">
-                        <span class="font-display text-5xl font-bold">O</span>
+                        <span class="font-sans text-5xl font-bold">O</span>
                     </div>
                 </div>
                 
                 <!-- Title -->
-                <h1 class="font-display text-4xl font-bold mb-2 text-center">OVA</h1>
-                <p class="font-display text-xl font-medium mb-1 text-primary-200">Learning</p>
+                <h1 class="font-sans text-4xl font-bold mb-2 text-center">OVA</h1>
+                <p class="font-sans text-xl font-medium mb-1 text-primary-200">Learning</p>
                 <p class="font-sans text-lg text-primary-300 text-center mt-4">Plataforma de Objetos<br>Virtuales de Aprendizaje</p>
                 
                 <!-- Features -->
@@ -87,7 +87,7 @@
             <div class="relative z-10 w-full max-w-md">
                 <!-- Mobile Logo (visible only on mobile) -->
                 <div class="lg:hidden text-center mb-8">
-                    <span class="font-display text-3xl font-bold text-primary-600">OVA</span>
+                    <span class="font-sans text-3xl font-bold text-primary-600">OVA</span>
                     <p class="font-sans text-sm text-gray-500">Learning Platform</p>
                 </div>
                 
@@ -95,7 +95,7 @@
                 <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 p-8 lg:p-10">
                     <!-- Form Title -->
                     <div class="text-center mb-8">
-                        <h2 class="font-display text-3xl font-bold text-gray-900">Crear Cuenta</h2>
+                        <h2 class="font-sans text-3xl font-bold text-gray-900">Crear Cuenta</h2>
                         <p class="font-sans text-sm text-gray-500 mt-2">Regístrate en OVA Learning Platform</p>
                     </div>
                     
@@ -108,8 +108,8 @@
                         
                         <!-- Name -->
                         <div class="mb-6">
-                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2 font-sans">
-                                Nombre completo
+<label for="name" class="block text-sm font-medium text-gray-900 mb-2 font-sans">
+                                Nombre Completo
                             </label>
                             <input id="name" 
                                    type="text" 
@@ -124,8 +124,8 @@
                         
                         <!-- Email -->
                         <div class="mb-6">
-                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2 font-sans">
-                                Correo electrónico
+<label for="email" class="block text-sm font-medium text-gray-900 mb-2 font-sans">
+                                Correo Electrónico
                             </label>
                             <input id="email" 
                                    type="email" 
@@ -139,7 +139,7 @@
                         
                         <!-- Password -->
                         <div class="mb-6">
-                            <label for="password" class="block text-sm font-medium text-gray-700 mb-2 font-sans">
+                            <label for="password" class="block text-sm font-medium text-gray-900 mb-2 font-sans">
                                 Contraseña
                             </label>
                             <input id="password" 
@@ -153,8 +153,8 @@
                         
                         <!-- Confirm Password -->
                         <div class="mb-6">
-                            <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2 font-sans">
-                                Confirmar contraseña
+<label for="password_confirmation" class="block text-sm font-medium text-gray-900 mb-2 font-sans">
+                                Confirmar Contraseña
                             </label>
                             <input id="password_confirmation" 
                                    type="password" 
@@ -173,7 +173,7 @@
                                            type="checkbox" 
                                            name="terms"
                                            class="mt-1 w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
-                                    <span class="ml-2 text-sm text-gray-600 font-sans">
+                                    <span class="ml-2 text-sm text-gray-900 font-sans">
                                         Acepto los <a href="{{ route('terms.show') }}" target="_blank" class="text-primary-600 hover:text-primary-700 underline">Términos de Servicio</a> y la <a href="{{ route('policy.show') }}" target="_blank" class="text-primary-600 hover:text-primary-700 underline">Política de Privacidad</a>
                                     </span>
                                 </label>
@@ -188,7 +188,7 @@
                         
                         <!-- Login Link -->
                         <div class="mt-6 text-center">
-                            <p class="font-sans text-sm text-gray-600">
+                            <p class="font-sans text-sm text-gray-900">
                                 ¿Ya tienes cuenta?
                                 <a href="{{ route('login') }}" 
                                    class="font-medium text-primary-600 hover:text-primary-700">

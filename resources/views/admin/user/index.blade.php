@@ -1,25 +1,23 @@
 <x-app-layout>
+
     <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold text-primary-600">Gestionar Usuarios</h2>
+        <h2 class="font-sans text-2xl font-bold text-primary-600">Gestionar Usuarios</h2>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
             @if(session('success'))
-                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
                     {{ session('success') }}
                 </div>
             @endif
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="font-display text-xl font-semibold text-gray-800">Lista de Usuarios</h3>
+                        <h3 class="font-sans text-xl font-semibold text-gray-800">Lista de Usuarios</h3>
                         <a href="{{ route('admin.user.create') }}" class="btn-primary px-4 py-2 rounded-lg">
                             Crear Usuario
                         </a>
                     </div>
 
+                    @if($users->count() > 0)
                     <div class="overflow-x-auto">
                         <table id="datatable" class="w-full">
                             <thead>
@@ -48,13 +46,14 @@
                                         </td>
                                         <td class="px-4 py-3">
                                             <div class="flex gap-2">
-                                                <a href="{{ route('admin.user.edit', $user) }}" class="text-primary-600 hover:text-primary-800">
+                                                <a href="{{ route('admin.user.edit', $user) }}" 
+                                                   class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-primary-700 hover:bg-primary-200">
                                                     Editar
                                                 </a>
                                                 <form action="{{ route('admin.user.destroy', $user) }}" method="POST" class="inline">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="text-red-600 hover:text-red-800" onclick="return confirm('¿Está seguro?')">
+                                                    <button type="submit" class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-red-700 hover:bg-red-200" onclick="return confirm('¿Está seguro?')">
                                                         Eliminar
                                                     </button>
                                                 </form>
@@ -69,9 +68,9 @@
                     <div class="mt-4">
                         {{ $users->links() }}
                     </div>
-                </div>
-            </div>
-        </div>
+                    @else
+                    <x-empty-state icon="users" title="No hay usuarios registrados" />
+                    @endif
     </div>
 
     @push('scripts')

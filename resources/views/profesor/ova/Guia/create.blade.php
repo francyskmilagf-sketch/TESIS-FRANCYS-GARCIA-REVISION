@@ -1,18 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Crear Guía del Módulo: {{ $ova->titulo }}
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-
-        {{-- Menú lateral izquierdo --}}
-        
-
-        {{-- Contenido principal --}}
-        <main class="flex-1 p-6">
-            <div class="max-w-2xl mx-auto bg-white shadow rounded p-6">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
                 <form action="{{ route('profesor.ova.guia.store', $ova->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
@@ -58,15 +51,13 @@
 
                     {{-- Botones --}}
                     <div class="flex justify-end">
-                        <a href="{{ route('profesor.ova.show', $ova->id) }}" class="mr-2 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded">
+                        <a href="{{ route('profesor.ova.show', $ova->id) }}" class="mr-2 btn-secondary">
                             Cancelar
                         </a>
-                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-black font-bold py-2 px-4 rounded">
+                        <button type="submit" class="btn-primary">
                             Guardar Guía
                         </button>
                     </div>
                 </form>
             </div>
-        </main>
-    </div>
 </x-app-layout>

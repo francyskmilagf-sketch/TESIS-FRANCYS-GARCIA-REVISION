@@ -64,4 +64,9 @@ class ActividadRefuerzo extends Model
     {
         return $this->hasMany(\App\Models\Autoevaluacion\Pregunta::class, 'actividad_refuerzo_id');
     }
+
+    public function estudiantes()
+    {
+        return $this->hasMany(\App\Models\EstudianteActividad::class, 'actividad_refuerzo_id');
+    }
 }

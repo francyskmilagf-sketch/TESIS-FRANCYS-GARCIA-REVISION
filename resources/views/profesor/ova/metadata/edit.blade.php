@@ -1,26 +1,24 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Editar Metadatos - OVA: {{ $ova->titulo }}
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-        <main class="flex-1 p-6">
-            @if(session('success'))
-                <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-                    {{ session('success') }}
-                </div>
-            @endif
-            @if(session('error'))
-                <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-                    {{ session('error') }}
-                </div>
-            @endif
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
 
-            <div class="max-w-2xl mx-auto bg-white shadow rounded p-6">
+        @if(session('success'))
+            <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                {{ session('success') }}
+            </div>
+        @endif
+        @if(session('error'))
+            <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                {{ session('error') }}
+            </div>
+        @endif
                 <div class="mb-6">
-                    <a href="{{ route('profesor.ova.edit', $ova->id) }}" class="text-primary-600 hover:text-primary-800 font-semibold">
+                    <a href="{{ route('profesor.ova.edit', $ova->id) }}" class="btn-secondary">
                         &larr; Volver al OVA
                     </a>
                 </div>
@@ -90,10 +88,10 @@
                     </div>
 
                     <div class="flex justify-end">
-                        <a href="{{ route('profesor.ova.edit', $ova->id) }}" class="mr-2 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded">
+                        <a href="{{ route('profesor.ova.edit', $ova->id) }}" class="mr-2 btn-secondary">
                             Cancelar
                         </a>
-                        <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-2 px-4 rounded">
+                        <button type="submit" class="btn-primary">
                             Guardar Metadatos (incrementa versión)
                         </button>
                     </div>
@@ -123,6 +121,4 @@
                 </div>
                 @endif
             </div>
-        </main>
-    </div>
 </x-app-layout>

@@ -59,11 +59,6 @@ return [
             'throw' => false,
             'report' => false,
         ],
-        'h5p' => [
-            'driver' => 'local',
-            'root' => storage_path('app/h5p'),
-        ],
-
     ],
 
     /*

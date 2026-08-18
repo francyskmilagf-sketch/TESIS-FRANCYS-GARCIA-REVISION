@@ -8,6 +8,7 @@ use App\Models\Notificacion;
 use App\Models\Ova;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProfesorController extends Controller
 {
@@ -39,7 +40,7 @@ class ProfesorController extends Controller
             $q->where('ovas.profesor_id', $user->id);
         })->with(['ovas', 'ovas.lecciones'])->get()->map(function ($est) {
             $est->progreso_total = $est->ovas->avg(function ($ova) use ($est) {
-                return $ova->progreso($est->id);
+                return $ova->progresoReal($est->id);
             }) ?? 0;
 
             return $est;
@@ -48,16 +49,6 @@ class ProfesorController extends Controller
         // OVAs más populares
         $ovasPopulares = \App\Models\Ova::where('profesor_id', $user->id)
             ->withCount('estudiantes')->orderByDesc('estudiantes_count')->take(5)->get();
-
-        // Promedio de calificaciones
-        $promedioNotas = \DB::table('estudiante_leccion')->whereIn('leccion_id', function ($q) use ($user) {
-            $q->select('lecciones.id')->from('lecciones')
-                ->join('ovas', 'lecciones.ova_id', '=', 'ovas.id')
-                ->where('ovas.profesor_id', $user->id);
-        })->avg('nota');
-
-        // Últimas notificaciones
-        $notificaciones = \App\Models\Notificacion::latest()->take(5)->get();
 
         return view('profesor.dashboard', compact(
             'user', 'totalOvas', 'ultimoOva', 'totalLecciones',
@@ -88,7 +79,7 @@ class ProfesorController extends Controller
 
             if ($totalOvas > 0) {
                 $suma = $ovasAsignadas->sum(function ($ova) use ($estudiante) {
-                    return $ova->progreso($estudiante->id) ?? 0;
+                    return $ova->progresoReal($estudiante->id) ?? 0;
                 });
                 $progreso = round($suma / $totalOvas);
             }
@@ -101,7 +92,6 @@ class ProfesorController extends Controller
 
     public function show($id)
     {
-        // Optimizado: cargar lecciones con estudiantes para evitar N+1 en progreso()
         $estudiante = User::with([
             'ovas.lecciones' => function ($q) {
                 $q->orderBy('created_at', 'desc');
@@ -110,18 +100,74 @@ class ProfesorController extends Controller
             'comentarios.profesor',
         ])->findOrFail($id);
 
-        // Calcular progreso de cada OVA
+        $totalOvas = $estudiante->ovas->count();
+        $ovasCompletadas = 0;
+        $sumaPromedios = 0;
+        $ovasConNota = 0;
+        $totalLeccionesCompletadas = 0;
+        $totalLecciones = 0;
+
         foreach ($estudiante->ovas as $ova) {
-            $ova->progreso_estudiante = $ova->progreso($estudiante->id);
+            $ova->progreso_estudiante = $ova->progresoReal($estudiante->id);
+
+            if ($ova->progreso_estudiante === 100) {
+                $ovasCompletadas++;
+            }
+
+            $leccionesIds = $ova->lecciones->pluck('id');
+            $pivots = \DB::table('estudiante_leccion')
+                ->where('user_id', $estudiante->id)
+                ->whereIn('leccion_id', $leccionesIds)
+                ->get()
+                ->keyBy('leccion_id');
+
+            $completadas = 0;
+            $sumaNotas = 0;
+
+            foreach ($ova->lecciones as $leccion) {
+                $pivot = $pivots->get($leccion->id);
+                $leccion->nota = $pivot?->nota;
+                $leccion->completed_at = $pivot?->completed_at;
+                $leccion->completado = $pivot?->completed_at !== null;
+
+                if ($leccion->completado) {
+                    $completadas++;
+                    $sumaNotas += $pivot->nota ?? 0;
+                }
+            }
+
+            $totalLeccionesCompletadas += $completadas;
+            $totalLecciones += $ova->lecciones->count();
+
+            $ova->promedio = $completadas > 0 ? round($sumaNotas / $completadas, 1) : null;
+            $ova->completadas = $completadas;
+            $ova->total_lecciones = $ova->lecciones->count();
+
+            if ($ova->promedio !== null) {
+                $sumaPromedios += $ova->promedio;
+                $ovasConNota++;
+            }
         }
 
-        // Últimas lecciones completadas
+        $progresoGlobal = $totalOvas > 0
+            ? round($estudiante->ovas->sum('progreso_estudiante') / $totalOvas)
+            : 0;
+
+        $promedioGlobal = $ovasConNota > 0
+            ? round($sumaPromedios / $ovasConNota, 1)
+            : null;
+
         $ultimasLecciones = $estudiante->lecciones()
             ->orderByPivot('completed_at', 'desc')
             ->take(5)
             ->get();
 
-        return view('profesor.estudiantes.show', compact('estudiante', 'ultimasLecciones'));
+        return view('profesor.estudiantes.show', compact(
+            'estudiante', 'ultimasLecciones',
+            'totalOvas', 'ovasCompletadas',
+            'totalLecciones', 'totalLeccionesCompletadas',
+            'progresoGlobal', 'promedioGlobal'
+        ));
     }
 
     public function guardarComentario(Request $request, $id)
@@ -132,10 +178,16 @@ class ProfesorController extends Controller
 
         $estudiante = User::findOrFail($id);
 
-        // Opción A: usando la relación en el User
         $estudiante->comentarios()->create([
             'profesor_id' => auth()->id(),
             'contenido' => $request->contenido,
+        ]);
+
+        Notificacion::create([
+            'user_id' => $id,
+            'tipo' => 'comentario',
+            'mensaje' => auth()->user()->name.' te ha dejado un comentario.',
+            'leida' => false,
         ]);
 
         return redirect()->route('profesor.estudiantes.show', $id)
@@ -188,6 +240,89 @@ class ProfesorController extends Controller
         $estudiantes = $ova->estudiantes()->with('ovas')->get();
 
         return view('profesor.ova.estudiantes', compact('ova', 'estudiantes'));
+    }
+
+    public function descargarListaEstudiantes(Ova $ova)
+    {
+        $estudiantes = $ova->estudiantes()->get();
+
+        $filename = 'estudiantes-' . Str::slug($ova->titulo) . '.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function () use ($estudiantes) {
+            $output = fopen('php://output', 'w');
+            fputs($output, "\xEF\xBB\xBF"); // BOM para UTF-8
+            fputcsv($output, ['Nombre', 'Email']);
+
+            foreach ($estudiantes as $estudiante) {
+                fputcsv($output, [$estudiante->name, $estudiante->email]);
+            }
+
+            fclose($output);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    // ==================== CALIFICACIONES ====================
+    public function calificaciones()
+    {
+        $profesorId = auth()->id();
+
+        $estudiantes = User::where('role', 'estudiante')
+            ->whereHas('ovas', fn ($q) => $q->where('profesor_id', $profesorId))
+            ->with(['ovas' => fn ($q) => $q->where('profesor_id', $profesorId)->with('lecciones')])
+            ->get()
+            ->map(function ($estudiante) {
+                $sumaPromedios = 0;
+                $ovasConNota = 0;
+
+                foreach ($estudiante->ovas as $ova) {
+                    $leccionesIds = $ova->lecciones->pluck('id');
+
+                    $pivots = \DB::table('estudiante_leccion')
+                        ->where('user_id', $estudiante->id)
+                        ->whereIn('leccion_id', $leccionesIds)
+                        ->get()
+                        ->keyBy('leccion_id');
+
+                    $completadas = 0;
+                    $sumaNotas = 0;
+
+                    foreach ($ova->lecciones as $leccion) {
+                        $pivot = $pivots->get($leccion->id);
+                        $leccion->nota = $pivot?->nota;
+                        $leccion->completed_at = $pivot?->completed_at;
+                        $leccion->completado = $pivot?->completed_at !== null;
+
+                        if ($leccion->completado) {
+                            $completadas++;
+                            $sumaNotas += $pivot->nota ?? 0;
+                        }
+                    }
+
+                    $ova->promedio = $completadas > 0 ? round($sumaNotas / $completadas, 1) : null;
+                    $ova->completadas = $completadas;
+                    $ova->total_lecciones = $ova->lecciones->count();
+
+                    if ($ova->promedio !== null) {
+                        $sumaPromedios += $ova->promedio;
+                        $ovasConNota++;
+                    }
+                }
+
+                $estudiante->promedio_global = $ovasConNota > 0
+                    ? round($sumaPromedios / $ovasConNota, 1)
+                    : null;
+
+                return $estudiante;
+            });
+
+        return view('profesor.calificaciones.index', compact('estudiantes'));
     }
 
     // ==================== PREVIEW OVA ====================

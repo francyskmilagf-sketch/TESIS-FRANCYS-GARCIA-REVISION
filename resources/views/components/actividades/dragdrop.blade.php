@@ -1,6 +1,6 @@
     <div class="p-6 bg-gray-100 min-h-screen dragdrop-container">
 
-        <div class="max-w-5xl mx-auto bg-white shadow rounded p-6">
+        <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
             <h1 class="text-2xl font-bold mb-2 text-gray-800">Actividad de Refuerzo: "{{ $actividad->titulo }}"</h1>
             <h2 class="text-gray-700 mb-6">{{ $actividad->instrucciones }}</h2>
 
@@ -25,7 +25,7 @@
                     </div>
                 @endforeach
             @else
-                <p class="text-red-500">⚠️ No hay tarjetas configuradas para esta actividad.</p>
+                <x-empty-state icon="inbox" title="No hay tarjetas configuradas para esta actividad" />
             @endif
         </div>
 
@@ -46,7 +46,7 @@
             </div>
 
 
-            <button id="btn-finish" class="mt-6 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+            <button id="btn-finish" class="mt-6 btn-success">
                 Finalizar
             </button>
         </div>
@@ -55,7 +55,7 @@
     {{-- Estilos --}}
     <style>
     .dragdrop-container {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       background-color: #f3f4f6;
       padding: 2rem;
     }
@@ -126,7 +126,7 @@
 
     #btn-finish {
       margin-top: 2rem;
-      background-color: #10b981;
+      background-color: #6600FF;
       color: white;
       padding: 10px 20px;
       border: none;
@@ -136,7 +136,7 @@
       transition: 0.2s;
     }
 
-    #btn-finish:hover { background-color: #059669; }
+    #btn-finish:hover { background-color: #4a00cc; }
     </style>
 
     {{-- JS Drag & Drop --}}

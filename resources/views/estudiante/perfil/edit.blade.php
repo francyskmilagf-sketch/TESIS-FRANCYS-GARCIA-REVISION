@@ -1,20 +1,17 @@
 <x-app-layout>
-    <div class="max-w-4xl mx-auto">
-        <!-- Header -->
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 font-display">Mi Perfil</h1>
-            <p class="mt-2 text-gray-600 font-sans">Gestiona tu información personal y seguridad</p>
-        </div>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
+            Mi Perfil
+        </h2>
+    </x-slot>
+
+    <div class="max-w-7xl mx-auto">
+        <p class="mt-2 text-gray-900 font-sans mb-6">Gestiona tu información personal y seguridad</p>
 
         <!-- Messages -->
         @if(session('success'))
-            <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <div class="flex items-center gap-3">
-                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <p class="text-green-700 font-sans">{{ session('success') }}</p>
-                </div>
+            <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                {{ session('success') }}
             </div>
         @endif
 
@@ -24,7 +21,7 @@
                 <x-dashboard.card>
                     <x-slot name="header">
                         <div class="px-6 py-4 border-b border-gray-100">
-                            <h3 class="text-lg font-semibold text-gray-900 font-display">Foto de Perfil</h3>
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Foto de Perfil</h3>
                         </div>
                     </x-slot>
                     <div class="p-6">
@@ -38,7 +35,7 @@
                                     <span class="text-4xl font-bold text-primary-600">{{ substr($user->name, 0, 1) }}</span>
                                 </div>
                             @endif
-                            <p class="text-sm text-gray-500 font-sans text-center">JPG, PNG, GIF o WebP<br>Máx 2MB</p>
+                            <p class="text-base text-gray-500 font-sans text-center">JPG, PNG, GIF o WebP<br>Máx 2MB</p>
                         </div>
                     </div>
                 </x-dashboard.card>
@@ -50,7 +47,7 @@
                 <x-dashboard.card>
                     <x-slot name="header">
                         <div class="px-6 py-4 border-b border-gray-100">
-                            <h3 class="text-lg font-semibold text-gray-900 font-display">Información Personal</h3>
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Información Personal</h3>
                         </div>
                     </x-slot>
                     <div class="p-6">
@@ -61,7 +58,7 @@
                             <div class="space-y-5">
                                 <!-- Name -->
                                 <div>
-                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                                    <label for="name" class="block text-sm font-medium text-gray-900 mb-1">Nombre Completo</label>
                                     <input type="text"
                                            name="name"
                                            id="name"
@@ -75,7 +72,7 @@
 
                                 <!-- Email -->
                                 <div>
-                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                                    <label for="email" class="block text-sm font-medium text-gray-900 mb-1">Correo Electrónico</label>
                                     <input type="email"
                                            name="email"
                                            id="email"
@@ -89,7 +86,7 @@
 
                                 <!-- Avatar Upload -->
                                 <div>
-                                    <label for="avatar" class="block text-sm font-medium text-gray-700 mb-1">Cambiar Foto de Perfil</label>
+                                    <label for="avatar" class="block text-sm font-medium text-gray-900 mb-1">Cambiar Foto de Perfil</label>
                                     <input type="file"
                                            name="avatar"
                                            id="avatar"
@@ -101,7 +98,7 @@
                                 </div>
 
                                 <div class="pt-2">
-                                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors">
+                                    <button type="submit" class="w-full sm:w-auto btn-primary">
                                         Guardar Cambios
                                     </button>
                                 </div>
@@ -114,7 +111,7 @@
                 <x-dashboard.card>
                     <x-slot name="header">
                         <div class="px-6 py-4 border-b border-gray-100">
-                            <h3 class="text-lg font-semibold text-gray-900 font-display">Cambiar Contraseña</h3>
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Cambiar Contraseña</h3>
                         </div>
                     </x-slot>
                     <div class="p-6">
@@ -125,7 +122,7 @@
                             <div class="space-y-5">
                                 <!-- Current Password -->
                                 <div>
-                                    <label for="current_password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña Actual</label>
+                                    <label for="current_password" class="block text-sm font-medium text-gray-900 mb-1">Contraseña Actual</label>
                                     <input type="password"
                                            name="current_password"
                                            id="current_password"
@@ -138,7 +135,7 @@
 
                                 <!-- New Password -->
                                 <div>
-                                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Nueva Contraseña</label>
+                                    <label for="password" class="block text-sm font-medium text-gray-900 mb-1">Nueva Contraseña</label>
                                     <input type="password"
                                            name="password"
                                            id="password"
@@ -151,7 +148,7 @@
 
                                 <!-- Confirm Password -->
                                 <div>
-                                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirmar Nueva Contraseña</label>
+                                    <label for="password_confirmation" class="block text-sm font-medium text-gray-900 mb-1">Confirmar Nueva Contraseña</label>
                                     <input type="password"
                                            name="password_confirmation"
                                            id="password_confirmation"
@@ -163,7 +160,7 @@
                                 </div>
 
                                 <div class="pt-2">
-                                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors">
+                                    <button type="submit" class="w-full sm:w-auto btn-secondary">
                                         Cambiar Contraseña
                                     </button>
                                 </div>
@@ -171,6 +168,35 @@
                         </form>
                     </div>
                 </x-dashboard.card>
+
+                {{-- Comentarios del Profesor --}}
+                <x-dashboard.card>
+                    <x-slot name="header">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 font-sans">Comentarios del Profesor</h3>
+                        </div>
+                    </x-slot>
+                    <div class="p-6">
+                        @if($user->comentarios->count() > 0)
+                            <div class="space-y-3">
+                                @foreach($user->comentarios as $comentario)
+                                    <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <span class="font-semibold text-sm text-gray-900">{{ $comentario->profesor->name }}</span>
+                                                <p class="mt-1 text-gray-700">{{ $comentario->contenido }}</p>
+                                            </div>
+                                            <span class="text-xs text-gray-400 whitespace-nowrap ml-2">{{ $comentario->created_at->format('d/m/Y') }}</span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <x-empty-state icon="users" title="No tienes comentarios de tus profesores" />
+                        @endif
+                    </div>
+                </x-dashboard.card>
+
             </div>
         </div>
     </div>

@@ -1,5 +1,5 @@
 <x-ova-actividad-layout :ova="$ova" :leccion="$leccion" :title="'Autoevaluación'">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-7xl mx-auto">
         <div class="bg-white rounded-2xl shadow-lg p-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-6">Autoevaluación</h1>
 
@@ -10,9 +10,7 @@
             @if(isset($quizData) && count($quizData) > 0)
                 @include('components.actividades.quiz', ['quizData' => $quizData])
             @else
-                <div class="text-center py-12 text-gray-500">
-                    <p>No hay preguntas disponibles para esta autoevaluación.</p>
-                </div>
+                <x-empty-state icon="inbox" title="No hay preguntas disponibles para esta autoevaluación" />
             @endif
         </div>
     </div>

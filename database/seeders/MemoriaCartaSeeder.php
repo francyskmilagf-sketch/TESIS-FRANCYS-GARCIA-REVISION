@@ -9,6 +9,10 @@ class MemoriaCartaSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('memoria_cartas')->count() > 0) {
+            return;
+        }
+
         DB::table('memoria_cartas')->insert([
             ['id' => 351, 'memoria_id' => 21, 'contenido' => '❤', 'contenido_2' => null, 'pair_id' => 1, 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],
             ['id' => 352, 'memoria_id' => 21, 'contenido' => 'YONA', 'contenido_2' => 'memoria/SJgFU2r6T1VcZRU9KBOe7CId6fv8QmCLsjOgBcGN.jpg', 'pair_id' => 2, 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],

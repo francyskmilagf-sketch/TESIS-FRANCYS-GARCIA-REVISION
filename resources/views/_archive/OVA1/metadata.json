@@ -1,0 +1,45 @@
+{
+    "version": "1.0.2",
+    "autor": "Francys Garcia Farias",
+    "tags": [
+        "educacion",
+        "modelo OSI",
+        "comunicacion de datos"
+    ],
+    "licencia": "Todos los derechos reservados",
+    "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+    "fecha_actualizacion": "2025-05-17",
+    "historial": [
+        {
+            "version": "1.0.2",
+            "fecha": "2026-05-17 20:48:50",
+            "cambios": {
+                "version_anterior": "1.0.1",
+                "autor": "Francys Garcia Farias",
+                "tags": [
+                    "educacion",
+                    "modelo OSI",
+                    "comunicacion de datos"
+                ],
+                "licencia": "Todos los derechos reservados",
+                "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+                "fecha_actualizacion": "2025-05-17"
+            }
+        },
+        {
+            "version": "1.0.1",
+            "fecha": "2026-05-17 20:47:55",
+            "cambios": {
+                "version_anterior": "1.0.0",
+                "autor": "Francys Garcia Farias",
+                "tags": [
+                    "educacion",
+                    "modelo OSI"
+                ],
+                "licencia": "Todos los derechos reservados",
+                "descripcion": "OVA principal de la plataforma de aprendizaje educativo.",
+                "fecha_actualizacion": "2025-05-17"
+            }
+        }
+    ]
+}

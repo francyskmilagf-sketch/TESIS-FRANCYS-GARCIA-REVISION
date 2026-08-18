@@ -31,6 +31,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'estado',
+        'last_login_at',
     ];
 
     /**
@@ -80,6 +83,11 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function actividadesCompletadas()
+    {
+        return $this->hasMany(EstudianteActividad::class, 'user_id');
+    }
+
     public function comentarios()
     {
         return $this->hasMany(Comentario::class, 'user_id');
@@ -88,6 +96,11 @@ class User extends Authenticatable
     public function ovassComoProfesor()
     {
         return $this->hasMany(Ova::class, 'profesor_id');
+    }
+
+    public function profesorProfile()
+    {
+        return $this->hasOne(ProfesorProfile::class);
     }
 
     public function nota($ova_id)
@@ -127,5 +140,20 @@ class User extends Authenticatable
     public function isEstudiante(): bool
     {
         return $this->role === 'estudiante';
+    }
+
+    public function foroTemas()
+    {
+        return $this->hasMany(ForoTema::class);
+    }
+
+    public function foroRespuestas()
+    {
+        return $this->hasMany(ForoRespuesta::class);
+    }
+
+    public function archivosRepositorio()
+    {
+        return $this->hasMany(RepositorioArchivo::class, 'user_id');
     }
 }

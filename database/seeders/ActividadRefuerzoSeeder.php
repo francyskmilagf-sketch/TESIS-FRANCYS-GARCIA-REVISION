@@ -9,6 +9,10 @@ class ActividadRefuerzoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('actividades_refuerzo')->count() > 0) {
+            return;
+        }
+
         DB::table('actividades_refuerzo')->insert([
             ['id' => 192, 'leccion_id' => 1, 'titulo' => 'YA PROBADO, EXCELENTE DRAG AND DROP', 'subtipo' => 'dragdrop', 'instrucciones' => 'ARRASTRA LAS TARJETAS AL LUGAR CORRECTO', 'created_at' => '2025-12-30 05:24:52', 'updated_at' => '2026-01-05 03:31:49'],
             ['id' => 194, 'leccion_id' => 1, 'titulo' => 'YA PROBADO, EXCELENTE SOPA DE LETRAS', 'subtipo' => 'sopa', 'instrucciones' => 'PROBANDO LA SOPITA', 'created_at' => '2026-01-05 03:29:41', 'updated_at' => '2026-01-05 03:31:49'],

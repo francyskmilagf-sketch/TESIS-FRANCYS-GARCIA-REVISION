@@ -1,9 +1,10 @@
 <x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">Mis Calificaciones</h2>
+    </x-slot>
+
     <div class="max-w-7xl mx-auto">
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 font-display">Mis Calificaciones</h1>
-            <p class="mt-2 text-gray-600 font-sans">Historial de calificaciones por OVA y lección</p>
-        </div>
+        <p class="mb-8 text-gray-900 font-sans">Historial de calificaciones por OVA y lección</p>
 
         @if($ovas->count() > 0)
             <div class="space-y-6">
@@ -12,15 +13,15 @@
                         <x-slot name="header">
                             <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
                                 <div>
-                                    <h3 class="text-lg font-semibold text-gray-900 font-display">{{ $ova->titulo }}</h3>
-                                    <p class="text-sm text-gray-500">Módulo {{ $ova->numero_modulo }}</p>
+                                    <h3 class="text-lg font-semibold text-gray-900 font-sans">{{ $ova->titulo }}</h3>
+                                    <p class="text-base text-gray-500">Módulo {{ $ova->numero_modulo }}</p>
                                 </div>
                                 <div class="text-right">
                                     @if($ova->promedio !== null)
-                                        <span class="text-2xl font-bold text-primary-600 font-display">{{ $ova->promedio }}</span>
+                                        <span class="text-2xl font-bold text-primary-600 font-sans">{{ $ova->promedio }}</span>
                                         <span class="text-sm text-gray-500">promedio</span>
                                     @else
-                                        <span class="text-sm text-gray-500">Sin calificaciones</span>
+                                        <span class="text-base text-gray-500">Sin calificaciones</span>
                                     @endif
                                     <p class="text-xs text-gray-400">{{ $ova->completadas_count }}/{{ $ova->total_lecciones }} lecciones completadas</p>
                                 </div>
@@ -79,9 +80,7 @@
                                     </table>
                                 </div>
                             @else
-                                <div class="text-center py-6">
-                                    <p class="text-gray-500">No hay lecciones disponibles en este OVA</p>
-                                </div>
+                                <x-empty-state icon="book" title="No hay lecciones disponibles en este OVA" class="py-6" />
                             @endif
                         </div>
                     </x-dashboard.card>
@@ -89,13 +88,8 @@
             </div>
         @else
             <x-dashboard.card>
-                <div class="p-12 text-center">
-                    <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                    </svg>
-                    <p class="text-gray-500 font-sans text-lg">No tienes OVAs asignados aún</p>
-                    <p class="text-gray-400 text-sm mt-2">Cuando te asignen OVAs, podrás ver tus calificaciones aquí</p>
-                </div>
+                <x-empty-state icon="book" title="No tienes OVAs asignados aún"
+                    description="Cuando te asignen OVAs, podrás ver tus calificaciones aquí" />
             </x-dashboard.card>
         @endif
     </div>

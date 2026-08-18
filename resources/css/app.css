@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body, .font-sans {
+    font-family: var(--font-sans);
+}
+
 [x-cloak] {
     display: none;
 }
@@ -28,6 +36,28 @@
   overflow-y: auto;
 }
 
+/* Sidebar - thin subtle scrollbar, visible always, intensifies on hover */
+#sidebar nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 0, 255, 0.2) transparent;
+}
+#sidebar nav:hover {
+    scrollbar-color: rgba(102, 0, 255, 0.5) transparent;
+}
+#sidebar nav::-webkit-scrollbar {
+    width: 4px;
+}
+#sidebar nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+#sidebar nav::-webkit-scrollbar-thumb {
+    background: rgba(102, 0, 255, 0.2);
+    border-radius: 4px;
+}
+#sidebar nav:hover::-webkit-scrollbar-thumb {
+    background: rgba(102, 0, 255, 0.5);
+}
+
 /* DataTables Custom Styles */
 .dataTables_wrapper {
     @apply font-sans text-gray-700;
@@ -43,7 +73,7 @@
 }
 
 table.dataTable thead th {
-    @apply bg-primary-600 text-white font-medium text-xs uppercase tracking-wider px-4 py-3;
+    @apply bg-gray-50 font-semibold text-sm text-left text-gray-800 px-4 py-3 border-b border-gray-200;
 }
 
 table.dataTable tbody td {
@@ -108,4 +138,9 @@ label {
 /* Success Button */
 .btn-success {
     @apply inline-flex items-center justify-center px-4 py-2.5 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-all duration-200 font-sans text-sm;
+}
+
+/* Info Button (Asignar) */
+.btn-info {
+    @apply inline-flex items-center justify-center px-4 py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-all duration-200 font-sans text-sm;
 }

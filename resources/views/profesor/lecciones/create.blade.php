@@ -1,16 +1,16 @@
 <x-app-layout>
+
     <x-slot name="header">
         <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Crear Nueva Lección (Módulo: {{ $ova->titulo }})
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-        
-
-        <main class="flex-1 p-6">
-            <div class="max-w-4xl mx-auto bg-white shadow rounded p-6">  
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
+        <div class="mb-4">
+            <a href="{{ route('profesor.ova.show', $ova->id) }}" class="btn-secondary">&larr; Volver al Módulo</a>
+        </div>
                 <form action="{{ route('profesor.ova.lecciones.store', $ova->id) }}"
                     method="POST" enctype="multipart/form-data">
                     @csrf
@@ -39,8 +39,10 @@
                         <div class="flex items-center justify-between mb-2">
                             <label class="block font-semibold">Bloques de la Lección</label>
                             <div class="space-x-2">
-                                <button type="button" id="add-contenido" class="bg-black text-black px-2 py-1 rounded text-sm hover:bg-gray-800">+ Contenido</button>
-                                <button type="button" id="add-actividad" class="bg-yellow-500 text-black px-2 py-1 rounded text-sm hover:bg-yellow-600">+ Actividad</button>
+                                <button type="button" id="add-contenido" class="btn-primary text-sm">+ Contenido</button>
+                                <button type="button" id="add-imagen" class="btn-primary text-sm">+ Imagen</button>
+                                <button type="button" id="add-video" class="btn-primary text-sm">+ Video</button>
+                                <button type="button" id="add-actividad" class="btn-primary text-sm">+ Actividad</button>
                             </div>
                         </div>
 
@@ -70,13 +72,13 @@
                                     <textarea name="actividades[__INDEX__][instrucciones]" class="w-full border rounded p-2 mb-2"></textarea>
 
                                     <div class="zonas-container mb-2"></div>
-                                    <button type="button" class="add-zona bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar Zona</button>
+                                    <button type="button" class="add-zona btn-secondary px-2 py-1 text-sm mb-2">+ Agregar Zona</button>
 
                                     <div class="dragdrop-items mb-2"></div>
-                                    <button type="button" class="add-dragdrop-item bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar Item</button>
+                                    <button type="button" class="add-dragdrop-item btn-secondary px-2 py-1 text-sm mb-2">+ Agregar Item</button>
 
                                     <div class="flex justify-end mt-2">
-                                        <button type="button" class="remove-bloque mt-3 bg-red-100 text-red-600 text-sm px-2 py-1 rounded hover:bg-red-200">Eliminar Actividad</button>
+                                        <button type="button" class="remove-bloque btn-danger text-sm px-2 py-1 mt-3">Eliminar Actividad</button>
                                     </div>
                                 </div>
                             </template>
@@ -111,10 +113,10 @@
                                     </div>
 
                                     <div class="palabras-crucigrama mb-2 border border-gray-300 rounded p-3 bg-white"></div>
-                                    <button type="button" class="add-palabra bg-green-500 text-black px-3 py-1 rounded text-sm mt-2">+ Agregar palabra</button>
+                                    <button type="button" class="add-palabra btn-secondary text-sm px-2 py-1 mt-2">+ Agregar palabra</button>
 
                                     <div class="flex justify-end mt-2">
-                                        <button type="button" class="remove-bloque mt-3 bg-red-100 text-red-600 text-sm px-2 py-1 rounded hover:bg-red-200">Eliminar Actividad</button>
+                                        <button type="button" class="remove-bloque btn-danger text-sm px-2 py-1 mt-3">Eliminar Actividad</button>
                                     </div>
                                 </div>
                             </template>
@@ -149,10 +151,10 @@
                                     </div>
 
                                     <div class="palabras-sopa mb-2 border border-gray-300 rounded p-3 bg-white"></div>
-                                    <button type="button" class="add-palabra-sopa bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar palabra</button>
+                                    <button type="button" class="add-palabra-sopa btn-secondary px-2 py-1 text-sm mb-2">+ Agregar palabra</button>
 
                                     <div class="flex justify-end mt-2">
-                                        <button type="button" class="remove-bloque mt-3 bg-red-100 text-red-600 text-sm px-2 py-1 rounded hover:bg-red-200">Eliminar Actividad</button>
+                                        <button type="button" class="remove-bloque btn-danger text-sm px-2 py-1 mt-3">Eliminar Actividad</button>
                                     </div>
                                 </div>
                             </template>
@@ -187,10 +189,10 @@
                                     </div>
 
                                     <div class="cartas-memoria mb-2 border border-gray-300 rounded p-3 bg-white"></div>
-                                    <button type="button" class="add-carta-memoria bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar par de carta</button>
+                                    <button type="button" class="add-carta-memoria btn-secondary px-2 py-1 text-sm mb-2">+ Agregar par de carta</button>
 
                                     <div class="flex justify-end mt-2">
-                                        <button type="button" class="remove-bloque mt-3 bg-red-100 text-red-600 text-sm px-2 py-1 rounded hover:bg-red-200">Eliminar Actividad</button>
+                                        <button type="button" class="remove-bloque btn-danger text-sm px-2 py-1 mt-3">Eliminar Actividad</button>
                                     </div>
                                 </div>
                             </template>
@@ -214,10 +216,10 @@
         <textarea name="actividades[__INDEX__][instrucciones]" class="w-full border rounded p-2 mb-3"></textarea>
 
         <div class="preguntas-container space-y-3"></div>
-        <button type="button" class="add-pregunta-quiz bg-blue-500 text-black px-2 py-1 rounded text-sm hover:bg-blue-600">+ Agregar Pregunta</button>
+        <button type="button" class="add-pregunta-quiz btn-primary text-sm px-2 py-1">+ Agregar Pregunta</button>
 
         <div class="flex justify-end mt-2">
-            <button type="button" class="remove-bloque mt-3 bg-red-100 text-red-600 text-sm px-2 py-1 rounded hover:bg-red-200">Eliminar Actividad</button>
+            <button type="button" class="remove-bloque btn-danger text-sm px-2 py-1 mt-3">Eliminar Actividad</button>
         </div>
     </div>
 </template>
@@ -239,23 +241,17 @@
             @endforeach
         @endif
     </div>
-    <button type="button" id="agregar-pregunta-autoevaluacion" class="bg-blue-500 text-black px-4 py-2 rounded mt-2">Agregar Pregunta</button>
+    <button type="button" id="agregar-pregunta-autoevaluacion" class="btn-primary mt-2">Agregar Pregunta</button>
 </div>
 
                     <!-- Botones -->
-                    <div class="flex space-x-4">
-                        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded">
+                    <div class="flex">
+                        <button type="submit" class="btn-primary">
                             Crear Lección
                         </button>
-                        <a href="{{ route('profesor.ova.show', $ova->id) }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
-                            Volver al Módulo
-                        </a>
                     </div>
                 </form>
-            </div>
-        </main>
     </div>
-
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -284,10 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
         div.dataset.type = 'contenido';
         div.innerHTML = `
             <span class="font-semibold text-gray-700 text-sm">Contenido</span>
-            <textarea class="w-full border border-gray-300 rounded p-2 mt-2 contenido-texto" rows="3" placeholder="Escribe aquí el contenido..."></textarea>
+            <textarea class="w-full border border-gray-300 rounded p-2 mt-2 contenido-texto tinymce" rows="10" placeholder="Escribe aquí el contenido..."></textarea>
             <input type="hidden" name="bloques[]" class="input-hidden-bloque" value='{"tipo":"contenido","contenido":""}'>
             <div class="flex justify-end mt-2">
-                <button type="button" class="remove-bloque text-red-600 text-xs hover:text-red-800">Eliminar</button>
+                <button type="button" class="remove-bloque btn-danger text-xs px-2 py-1">Eliminar</button>
             </div>
         `;
         const textarea = div.querySelector('textarea');
@@ -295,6 +291,149 @@ document.addEventListener('DOMContentLoaded', () => {
         textarea.addEventListener('input', () => {
             hidden.value = JSON.stringify({ tipo: 'contenido', contenido: textarea.value });
         });
+        return div;
+    }
+
+    // ===== Función crear bloque de imagen =====
+    function crearBloqueImagen() {
+        const div = document.createElement('div');
+        div.className = 'bloque border border-gray-300 rounded-lg p-3 shadow-sm bg-white';
+        div.dataset.type = 'imagen';
+        div.innerHTML = `
+            <span class="font-semibold text-gray-700 text-sm">Imagen</span>
+            <div class="mt-2">
+                <input type="file" accept="image/*" class="imagen-input w-full border border-gray-300 rounded p-2">
+                <div class="imagen-preview mt-2 hidden">
+                    <img class="max-h-48 rounded-lg shadow-md mx-auto">
+                    <button type="button" class="btn-danger text-xs px-2 py-1 mt-2 remove-imagen">Quitar imagen</button>
+                </div>
+            </div>
+            <input type="text" placeholder="Descripción alternativa (alt)" class="imagen-alt w-full border border-gray-300 rounded p-2 mt-2">
+            <input type="hidden" name="bloques[]" class="input-hidden-bloque" value='{"tipo":"imagen","url":"","alt":""}'>
+            <div class="flex justify-end mt-2">
+                <button type="button" class="remove-bloque btn-danger text-xs px-2 py-1">Eliminar</button>
+            </div>
+        `;
+        const fileInput = div.querySelector('.imagen-input');
+        const preview = div.querySelector('.imagen-preview');
+        const previewImg = preview.querySelector('img');
+        const altInput = div.querySelector('.imagen-alt');
+        const hidden = div.querySelector('.input-hidden-bloque');
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('imagen', file);
+
+            try {
+                const response = await fetch('{{ route('profesor.lecciones.upload-imagen') }}', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.url) {
+                    previewImg.src = '/storage/' + data.url;
+                    preview.classList.remove('hidden');
+                    fileInput.classList.add('hidden');
+                    hidden.value = JSON.stringify({ tipo: 'imagen', url: data.url, alt: altInput.value });
+                }
+            } catch (e) {
+                alert('Error al subir la imagen');
+            }
+        });
+
+        altInput.addEventListener('input', () => {
+            const current = JSON.parse(hidden.value || '{}');
+            current.alt = altInput.value;
+            hidden.value = JSON.stringify(current);
+        });
+
+        div.querySelector('.remove-imagen')?.addEventListener('click', () => {
+            preview.classList.add('hidden');
+            fileInput.classList.remove('hidden');
+            fileInput.value = '';
+            hidden.value = JSON.stringify({ tipo: 'imagen', url: '', alt: '' });
+        });
+
+        return div;
+    }
+
+    // ===== Función crear bloque de video =====
+    function parseVideoInput(val) {
+        val = val.trim();
+        if (val.startsWith('<iframe')) {
+            let iframe = val;
+            iframe = iframe.replace(/\s+(width|height)=["']\d+["']/g, '');
+            if (!iframe.includes('class="')) {
+                iframe = iframe.replace('<iframe ', '<iframe class="absolute inset-0 w-full h-full" ');
+            } else {
+                iframe = iframe.replace(/class=["'][^"']*["']/, 'class="absolute inset-0 w-full h-full"');
+            }
+            return iframe;
+        }
+        let match;
+        match = val.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+        if (match) {
+            return '<iframe src="https://www.youtube.com/embed/' + match[1] + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 w-full h-full"></iframe>';
+        }
+        match = val.match(/vimeo\.com\/(\d+)/);
+        if (match) {
+            return '<iframe src="https://player.vimeo.com/video/' + match[1] + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="absolute inset-0 w-full h-full"></iframe>';
+        }
+        return null;
+    }
+
+    window.parseVideoInput = parseVideoInput;
+
+    function crearBloqueVideo() {
+        const div = document.createElement('div');
+        div.className = 'bloque border border-gray-300 rounded-lg p-3 shadow-sm bg-white';
+        div.dataset.type = 'video';
+        div.innerHTML = `
+            <span class="font-semibold text-gray-700 text-sm">Video</span>
+            <textarea placeholder="Pega la URL o el código embed de YouTube/Vimeo&#10;Ej: https://www.youtube.com/watch?v=...&#10;Ej: &lt;iframe src='...' allow='...'&gt;&lt;/iframe&gt;" class="video-url w-full border border-gray-300 rounded p-2 mt-2 font-mono text-sm" rows="3"></textarea>
+            <div class="video-preview mt-2 hidden">
+                <div class="aspect-video relative bg-gray-100 rounded-lg overflow-hidden"></div>
+            </div>
+            <input type="text" placeholder="Descripción del video" class="video-desc w-full border border-gray-300 rounded p-2 mt-2">
+            <input type="hidden" name="bloques[]" class="input-hidden-bloque" value='{"tipo":"video","embed":"","url":"","descripcion":""}'>
+            <div class="flex justify-end mt-2">
+                <button type="button" class="remove-bloque btn-danger text-xs px-2 py-1">Eliminar</button>
+            </div>
+        `;
+        const input = div.querySelector('.video-url');
+        const preview = div.querySelector('.video-preview');
+        const previewDiv = preview.querySelector('.aspect-video');
+        const descInput = div.querySelector('.video-desc');
+        const hidden = div.querySelector('.input-hidden-bloque');
+
+        input.addEventListener('input', () => {
+            const val = input.value.trim();
+            const embed = parseVideoInput(val);
+            const current = JSON.parse(hidden.value || '{"tipo":"video","embed":"","url":"","descripcion":""}');
+            if (embed) {
+                previewDiv.innerHTML = embed;
+                preview.classList.remove('hidden');
+                current.embed = embed;
+                current.url = val;
+            } else {
+                preview.classList.add('hidden');
+                previewDiv.innerHTML = '';
+                current.embed = '';
+                current.url = val;
+            }
+            hidden.value = JSON.stringify(current);
+        });
+
+        descInput.addEventListener('input', () => {
+            const current = JSON.parse(hidden.value || '{"tipo":"video","embed":"","url":"","descripcion":""}');
+            current.descripcion = descInput.value;
+            hidden.value = JSON.stringify(current);
+        });
+
         return div;
     }
 
@@ -322,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="actividad-detalle"></div>
 
             <div class="flex justify-end mt-2">
-                <button type="button" class="remove-bloque text-red-600 text-xs hover:text-red-800">Eliminar Actividad</button>
+                <button type="button" class="remove-bloque btn-danger text-xs px-2 py-1">Eliminar Actividad</button>
             </div>
         `;
 
@@ -347,11 +486,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <label class="block font-semibold">Zonas</label>
                 <div class="zonas-container mb-2"></div>
-                <button type="button" class="add-zona bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar Zona</button>
+                <button type="button" class="add-zona btn-secondary px-2 py-1 text-sm mb-2">+ Agregar Zona</button>
 
-                <label class="block font-semibold">Items Drag & Drop</label>
-                <div class="dragdrop-items mb-2"></div>
-                <button type="button" class="add-dragdrop-item bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar Item</button>
+                                <label class="block font-semibold">Items Drag & Drop</label>
+                                <div class="dragdrop-items mb-2"></div>
+                                <button type="button" class="add-dragdrop-item btn-secondary px-2 py-1 text-sm mb-2">+ Agregar Item</button>
             `;
         } else if (tipo === 'crucigrama') {
 
@@ -374,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <label class="block font-semibold mt-2">Palabras del Crucigrama</label>
                     <div class="palabras-crucigrama mb-2 border border-gray-300 rounded p-3 bg-white"></div>
 
-                    <button type="button" class="add-palabra bg-gray-200 px-2 py-1 rounded text-sm hover:bg-gray-300 transition-colors">+ Agregar palabra</button>
+                    <button type="button" class="add-palabra btn-secondary text-sm px-2 py-1">+ Agregar palabra</button>
                 </div>
             `;
 
@@ -400,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <label class="block font-semibold mt-2">Palabras de la Sopa de Letras</label>
                     <div class="palabras-sopa mb-2 border border-gray-300 rounded p-3 bg-white"></div>
 
-                    <button type="button" class="add-palabra-sopa bg-gray-200 px-2 py-1 rounded text-sm hover:bg-gray-300 transition-colors">+ Agregar palabra</button>
+                    <button type="button" class="add-palabra-sopa btn-secondary text-sm px-2 py-1">+ Agregar palabra</button>
                 </div>
             `;
 
@@ -422,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <label class="block font-semibold mt-2">Cartas (pares)</label>
                 <div class="cartas-memoria mb-2 border border-gray-300 rounded p-3 bg-white"></div>
-                <button type="button" class="add-carta-memoria bg-gray-200 px-2 py-1 rounded text-sm mb-2">+ Agregar carta</button>
+                <button type="button" class="add-carta-memoria btn-secondary px-2 py-1 text-sm mb-2">+ Agregar carta</button>
             `;
         } 
 
@@ -430,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     detalle.innerHTML = `
         <label class="block font-semibold">Preguntas del Quiz</label>
         <div class="preguntas-container"></div>
-        <button type="button" class="agregar-pregunta bg-blue-500 text-black px-4 py-2 rounded mt-2">Agregar Pregunta</button>
+        <button type="button" class="agregar-pregunta btn-primary mt-2">Agregar Pregunta</button>
     `;
 
     const container = detalle.querySelector('.preguntas-container');
@@ -469,7 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </select>
                 </div>
 
-                <button type="button" class="eliminar-pregunta bg-red-500 text-white px-2 py-1 rounded mt-2 text-xs">Eliminar Pregunta</button>
+                <button type="button" class="eliminar-pregunta btn-danger text-xs px-2 py-1 mt-2">Eliminar Pregunta</button>
             `;
 
             // Delegar eliminación
@@ -503,7 +642,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Botones agregar contenido y actividad =====
     document.getElementById('add-contenido').addEventListener('click', () => {
-        contenedorBloques.appendChild(crearBloqueContenido());
+        const bloque = crearBloqueContenido();
+        contenedorBloques.appendChild(bloque);
+        const textarea = bloque.querySelector('textarea.tinymce');
+        if (textarea && typeof initTinyMCE === 'function') {
+            initTinyMCE(textarea);
+        }
+    });
+
+    document.getElementById('add-imagen').addEventListener('click', () => {
+        contenedorBloques.appendChild(crearBloqueImagen());
+    });
+
+    document.getElementById('add-video').addEventListener('click', () => {
+        contenedorBloques.appendChild(crearBloqueVideo());
     });
 
     document.getElementById('add-actividad').addEventListener('click', () => {
@@ -837,7 +989,7 @@ function agregarPreguntaQuiz() {
             <option value="3">Opción 4 correcta</option>
         </select>
 
-        <button type="button" class="eliminar-pregunta bg-red-500 text-white px-2 py-1 rounded mt-2 text-xs">Eliminar Pregunta</button>
+        <button type="button" class="eliminar-pregunta btn-danger text-xs px-2 py-1 mt-2">Eliminar Pregunta</button>
     `;
 
     contenedorPreguntas.appendChild(div);
@@ -937,7 +1089,7 @@ function agregarPreguntaAuto() {
         </div>
 
         <!-- Botón eliminar pregunta -->
-        <button type="button" class="eliminar-pregunta bg-red-500 text-white px-2 py-1 rounded mt-2 text-xs">Eliminar Pregunta</button>
+        <button type="button" class="eliminar-pregunta btn-danger text-xs px-2 py-1 mt-2">Eliminar Pregunta</button>
     `;
 
     contenedorPreguntas.appendChild(div);

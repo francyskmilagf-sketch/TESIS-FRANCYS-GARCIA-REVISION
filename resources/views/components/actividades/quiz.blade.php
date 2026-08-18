@@ -1,7 +1,7 @@
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=space-grotesk:300,400,500,600,700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         #quiz-container {
@@ -45,7 +45,7 @@
             <p class="text-gray-700 mb-8 text-left">
                 Selecciona la respuesta que consideres correcta para cada una de las {{ count($quizData) }} preguntas. Recibirás retroalimentación instantánea.
             </p>
-            <button id="start-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            <button id="start-btn" class="w-full bg-primary-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-primary-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
                 Comenzar Examen
             </button>
         </div>
@@ -54,7 +54,7 @@
         <!-- Pantalla de preguntas -->
         <div id="question-screen" class="hidden">
             <div class="mb-6">
-                <p class="text-sm font-semibold text-indigo-600" id="question-counter">Pregunta 1 de 4</p>
+                <p class="text-sm font-semibold text-primary-600" id="question-counter">Pregunta 1 de 4</p>
                 <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mt-2" id="question-text"></h2>
             </div>
 
@@ -67,7 +67,7 @@
                 <p id="feedback-explanation"></p>
             </div>
 
-            <button id="next-btn" class="w-full mt-6 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 hidden">
+            <button id="next-btn" class="w-full mt-6 bg-primary-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-primary-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 hidden">
                 Siguiente Pregunta
             </button>
         </div>
@@ -76,10 +76,10 @@
         <div id="results-screen" class="hidden text-center">
             <h2 class="text-3xl font-bold text-gray-800 mb-4">¡QUIZ completado!</h2>
             <p class="text-xl text-gray-600 mb-6">Tu puntuación final es:</p>
-            <div class="bg-indigo-100 text-indigo-800 text-5xl font-bold rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-8" id="score-display">
+            <div class="bg-primary-100 text-primary-800 text-5xl font-bold rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-8" id="score-display">
                 <!-- Puntuación final -->
             </div>
-            <button id="restart-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            <button id="restart-btn" class="w-full bg-primary-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-primary-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
                 Intentar de Nuevo
             </button>
         </div>
@@ -136,7 +136,7 @@
             currentQuestion.options.forEach(option => {
                 const button = document.createElement('button');
                 button.textContent = option.text;
-                button.classList.add('option-btn', 'w-full', 'p-4', 'border-2', 'rounded-lg', 'text-left', 'transition-colors', 'duration-200', 'hover:bg-gray-100', 'focus:outline-none', 'focus:ring-2', 'focus:ring-indigo-400');
+                button.classList.add('option-btn', 'w-full', 'p-4', 'border-2', 'rounded-lg', 'text-left', 'transition-colors', 'duration-200', 'hover:bg-gray-100', 'focus:outline-none', 'focus:ring-2', 'focus:ring-primary-400');
                 button.onclick = () => selectAnswer(button, option);
                 optionsContainer.appendChild(button);
             });

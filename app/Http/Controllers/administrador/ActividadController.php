@@ -3,98 +3,83 @@
 namespace App\Http\Controllers\administrador;
 
 use App\Http\Controllers\Controller;
-use App\Models\ActividadRefuerzo;
+use App\Models\Actividades\ActividadRefuerzo;
+use App\Models\EstudianteActividad;
+use App\Models\Ova;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ActividadController extends Controller
 {
-    // Mostrar todas las actividades
-    public function index()
+    public function index(Request $request)
     {
-        $actividades = ActividadRefuerzo::all();
-
-        return view('admin.actividades.index', compact('actividades'));
-    }
-
-    // Mostrar formulario para crear una nueva actividad
-    public function create()
-    {
-        // Aquí definimos los componentes disponibles
-        $componentes = [
-            'actividades.dragdrop' => 'Drag & Drop',
-            'actividades.flashcards' => 'Flashcards',
-            'actividades.quiz' => 'Quiz',
-            // Agrega más componentes según tu necesidad
-        ];
-
-        return view('admin.actividades.create', compact('componentes'));
-    }
-
-    // Guardar nueva actividad en la base de datos
-    public function store(Request $request)
-    {
-        $request->validate([
-            'leccion_id' => 'required|integer',
-            'tipo' => 'required|string',
-            'descripcion' => 'nullable|string',
-            'contenido' => 'required|string|in:actividades.dragdrop,actividades.flashcards,actividades.quiz',
+        $query = ActividadRefuerzo::with([
+            'leccion.ova.profesor',
+            'preguntas',
+            'dragdropItems',
+            'crucigrama',
+            'sopaDeLetras',
+            'memoria.cartas',
         ]);
 
-        $actividad = ActividadRefuerzo::create([
-            'leccion_id' => $request->leccion_id,
-            'tipo' => $request->tipo,
-            'descripcion' => $request->descripcion,
-            'contenido' => json_encode($request->input('bloques')),
-        ]);
+        if ($request->filled('ova_id')) {
+            $query->whereHas('leccion', fn($q) => $q->where('ova_id', $request->ova_id));
+        }
 
-        return redirect()->route('admin.actividades.index')
-            ->with('success', 'Actividad creada correctamente');
-    }
+        if ($request->filled('subtipo')) {
+            $query->where('subtipo', $request->subtipo);
+        }
 
-    // Mostrar formulario para editar una actividad existente
-    public function edit($id)
-    {
-        $actividad = ActividadRefuerzo::findOrFail($id);
+        if ($request->filled('profesor_id')) {
+            $query->whereHas('leccion.ova', fn($q) => $q->where('profesor_id', $request->profesor_id));
+        }
 
-        $componentes = [
-            'actividades.dragdrop' => 'Drag & Drop',
-            'actividades.flashcards' => 'Flashcards',
-            'actividades.quiz' => 'Quiz',
-        ];
+        $query->withCount(['estudiantes as intentos_count' => function ($q) {
+            $q->whereNotNull('completed_at');
+        }]);
 
-        return view('admin.actividades.edit', compact('actividad', 'componentes'));
-    }
+        $actividades = $query->orderBy('created_at', 'desc')->get();
 
-    // Actualizar actividad en la base de datos
-    public function update(Request $request, $id)
-    {
-        $actividad = ActividadRefuerzo::findOrFail($id);
+        $total = ActividadRefuerzo::count();
+        $tiposDistribucion = ActividadRefuerzo::selectRaw('subtipo, COUNT(*) as total')
+            ->groupBy('subtipo')
+            ->pluck('total', 'subtipo');
 
-        $request->validate([
-            'leccion_id' => 'required|integer',
-            'tipo' => 'required|string',
-            'descripcion' => 'nullable|string',
-            'contenido' => 'required|string|in:actividades.dragdrop,actividades.flashcards,actividades.quiz',
-        ]);
+        $ovasConActividades = Ova::whereHas('lecciones.actividadesRefuerzo')
+            ->with('profesor')
+            ->orderBy('titulo')
+            ->get();
 
-        $actividad->update([
-            'leccion_id' => $request->leccion_id,
-            'tipo' => $request->tipo,
-            'descripcion' => $request->descripcion,
-            'contenido' => $request->contenido,
-        ]);
+        $profesoresIds = ActividadRefuerzo::whereHas('leccion.ova')
+            ->with('leccion.ova.profesor')
+            ->get()
+            ->pluck('leccion.ova.profesor_id')
+            ->unique()
+            ->filter();
 
-        return redirect()->route('admin.actividades.index')
-            ->with('success', 'Actividad actualizada correctamente');
-    }
+        $profesores = \App\Models\User::whereIn('id', $profesoresIds)
+            ->orderBy('name')
+            ->get();
 
-    // Eliminar actividad
-    public function destroy($id)
-    {
-        $actividad = ActividadRefuerzo::findOrFail($id);
-        $actividad->delete();
+        // Scores promedio por actividad
+        $actividadIds = $actividades->pluck('id');
+        $scoresPromedio = EstudianteActividad::whereIn('actividad_refuerzo_id', $actividadIds)
+            ->whereNotNull('completed_at')
+            ->selectRaw('actividad_refuerzo_id, ROUND(AVG(puntaje), 1) as avg_score')
+            ->groupBy('actividad_refuerzo_id')
+            ->pluck('avg_score', 'actividad_refuerzo_id');
 
-        return redirect()->route('admin.actividades.index')
-            ->with('success', 'Actividad eliminada correctamente');
+        // Estudiantes asignados por OVA
+        $ovaIds = $actividades->map(fn($a) => $a->leccion?->ova_id)->unique()->filter();
+        $estudiantesPorOva = DB::table('estudiante_ova')
+            ->whereIn('ova_id', $ovaIds)
+            ->selectRaw('ova_id, COUNT(*) as total')
+            ->groupBy('ova_id')
+            ->pluck('total', 'ova_id');
+
+        return view('admin.actividades.index', compact(
+            'actividades', 'total', 'tiposDistribucion', 'ovasConActividades', 'profesores',
+            'scoresPromedio', 'estudiantesPorOva'
+        ));
     }
 }

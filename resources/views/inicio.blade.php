@@ -1,10 +1,10 @@
 <x-app-layout>
     <div class="min-h-[calc(100vh-4rem)] flex items-center justify-center">
         <div class="text-center max-w-2xl mx-auto px-4">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-display">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-sans">
                 Bienvenido a <span class="text-primary-600">OVA</span> Learning
             </h1>
-            <p class="text-xl text-gray-600 mb-10 font-sans">
+            <p class="text-xl text-gray-900 mb-10 font-sans">
                 Plataforma de Objetos Virtuales de Aprendizaje diseñada para potenciar tu educación
             </p>
             <div class="flex flex-wrap justify-center gap-4">

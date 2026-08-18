@@ -1,13 +1,23 @@
 <?php
 
+use App\Http\Controllers\administrador\ActividadController;
 use App\Http\Controllers\administrador\AdministradorController;
 use App\Http\Controllers\estudiante\EstudianteController;
 use App\Http\Controllers\estudiante\OvaEstudianteController;
+use App\Http\Controllers\estudiante\ForoController as EstudianteForoController;
 use App\Http\Controllers\estudiante\OvaPresentationController;
+use App\Http\Controllers\estudiante\RepositorioController as EstudianteRepositorioController;
 use App\Http\Controllers\OvaRuntimeController;
+use App\Http\Controllers\profesor\CreditoController;
+use App\Http\Controllers\profesor\EnlaceWebController;
+use App\Http\Controllers\profesor\GlosarioController;
 use App\Http\Controllers\profesor\LeccionController;
 use App\Http\Controllers\profesor\OvaController;
 use App\Http\Controllers\profesor\ProfesorController;
+use App\Http\Controllers\profesor\ForoController;
+use App\Http\Controllers\profesor\OvaEvaluacionController;
+use App\Http\Controllers\profesor\ReferenciaController;
+use App\Http\Controllers\profesor\RepositorioController as ProfesorRepositorioController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,9 +82,6 @@ Route::get('/autoevaluacion', function () {
     return view('autoevaluacion', compact('quizData'));
 });
 
-Route::get('/OVA1/leccion1/evaluacion1', [\App\Http\Controllers\profesor\LeccionController::class, 'OVA1'])
-    ->name('OVA1.leccion1.evaluacion1');
-
 /*
 |--------------------------------------------------------------------------
 | Dashboard General (Auth + Role Redirect)
@@ -138,6 +145,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::put('/usuarios/{user}', [AdministradorController::class, 'updateUser'])->name('user.update');
     Route::delete('/usuarios/{user}', [AdministradorController::class, 'destroyUser'])->name('user.destroy');
 
+    // Monitorear Actividades de Refuerzo (solo lectura)
+    Route::get('/actividades', [ActividadController::class, 'index'])->name('actividades.index');
+
     // Reportes
     Route::get('/reportes', [AdministradorController::class, 'reportes'])->name('reportes');
 
@@ -189,14 +199,56 @@ Route::prefix('profesor')->name('profesor.')->middleware(['auth', 'role:profesor
         // Promedio global de calificaciones
         $promedioNotas = \DB::table('estudiante_leccion')->avg('nota');
 
-        // 🔔 Últimas notificaciones
-        $notificaciones = \App\Models\Notificacion::latest()->take(5)->get();
+        // 🔔 Últimas notificaciones del profesor
+        $notificaciones = \App\Models\Notificacion::where('user_id', auth()->id())->latest()->take(5)->get();
+
+        // Lecciones por OVA (gráfico de barras)
+        $ovasConLecciones = \App\Models\Ova::where('profesor_id', auth()->id())
+            ->withCount('lecciones')
+            ->get();
+
+        $chartH = 180;
+        $chartW = max(count($ovasConLecciones) * 70 + 20, 140);
+        $topGap = 28;
+        $botGap = 44;
+        $barMaxH = $chartH - $topGap - $botGap;
+        $maxCount = $ovasConLecciones->max('lecciones_count') ?: 1;
+
+        $bars = [];
+        foreach ($ovasConLecciones as $i => $ova) {
+            $barH = ($ova->lecciones_count / $maxCount) * $barMaxH;
+            $bars[] = [
+                'x' => 10 + $i * 70,
+                'y' => $chartH - $botGap - $barH,
+                'w' => 40,
+                'h' => $barH,
+                'count' => $ova->lecciones_count,
+                'title' => $ova->titulo,
+                'label' => (function () use ($ova) {
+                    $t = $ova->titulo;
+                    if (mb_strlen($t) <= 10) {
+                        return [$t];
+                    }
+                    $words = explode(' ', $t);
+                    if (count($words) === 1) {
+                        return [mb_substr($t, 0, 8), mb_substr($t, 8)];
+                    }
+                    $line1 = $words[0];
+                    $line2 = implode(' ', array_slice($words, 1));
+                    if (mb_strlen($line2) > 10) {
+                        $line2 = \Illuminate\Support\Str::limit($line2, 9, '');
+                    }
+
+                    return [$line1, $line2];
+                })(),
+            ];
+        }
 
         return view('profesor.dashboard', compact(
             'totalOvas', 'ultimoOva', 'totalLecciones',
             'totalEstudiantes', 'activos', 'inactivos',
             'rankingEstudiantes', 'ovasPopulares', 'promedioNotas',
-            'notificaciones'
+            'notificaciones', 'bars', 'chartW'
         ));
     })->name('dashboard');
 
@@ -209,15 +261,43 @@ Route::prefix('profesor')->name('profesor.')->middleware(['auth', 'role:profesor
     Route::resource('ova.lecciones', LeccionController::class)
         ->parameters(['lecciones' => 'leccion']);
 
+    Route::post('lecciones/upload-imagen', [LeccionController::class, 'uploadImagen'])
+        ->name('lecciones.upload-imagen');
+
+    Route::resource('ova.glosario', GlosarioController::class)
+        ->parameters(['glosario' => 'glosarioTermino']);
+
+    Route::resource('ova.enlaces-web', EnlaceWebController::class)
+        ->parameters(['enlaces-web' => 'enlaceWeb']);
+
+    Route::resource('ova.referencias', ReferenciaController::class)
+        ->parameters(['referencias' => 'referencium']);
+
+    Route::resource('ova.creditos', CreditoController::class)
+        ->parameters(['creditos' => 'credito'])
+        ->only(['create', 'store', 'edit', 'update']);
+
     // Foro
-    Route::get('/foro', function () {
-        return view('profesor.foro.index');
-    })->name('foro.index');
+    Route::get('foro/config', [ForoController::class, 'config'])->name('foro.config');
+    Route::put('foro/config', [ForoController::class, 'updateConfig'])->name('foro.config.update');
+    Route::resource('foro', ForoController::class)->except(['show'])->parameters(['foro' => 'foroTema']);
+    Route::get('foro/{foroTema}', [ForoController::class, 'show'])->name('foro.show');
+    Route::post('foro/{foroTema}/respuestas', [ForoController::class, 'storeRespuesta'])->name('foro.respuestas.store');
+    Route::put('foro/{foroTema}/cerrar', [ForoController::class, 'cerrar'])->name('foro.cerrar');
+    Route::delete('foro/{foroTema}/respuestas/{respuesta}', [ForoController::class, 'destroyRespuesta'])->name('foro.respuestas.destroy');
 
     // Repositorio
-    Route::get('/repositorio', function () {
-        return view('profesor.repositorio.index');
-    })->name('repositorio.index');
+    Route::resource('repositorio', ProfesorRepositorioController::class)
+        ->parameters(['repositorio' => 'repositorioArchivo'])
+        ->except(['show']);
+    Route::get('repositorio/{repositorioArchivo}/download', [ProfesorRepositorioController::class, 'download'])
+        ->name('repositorio.download');
+    Route::get('repositorio/{repositorioArchivo}/preview', [ProfesorRepositorioController::class, 'preview'])
+        ->name('repositorio.preview');
+
+    // Calificaciones (desglose de notas de todos los estudiantes)
+    Route::get('/calificaciones', [ProfesorController::class, 'calificaciones'])
+        ->name('calificaciones');
 
     // Estudiantes
     Route::resource('estudiantes', ProfesorController::class);
@@ -235,6 +315,8 @@ Route::prefix('profesor')->name('profesor.')->middleware(['auth', 'role:profesor
         ->name('ova.vistaEstudiante');
     Route::get('ova/{ova}/estudiantes', [ProfesorController::class, 'verEstudiantesOva'])
         ->name('ova.estudiantes');
+    Route::get('ova/{ova}/estudiantes/descargar', [ProfesorController::class, 'descargarListaEstudiantes'])
+        ->name('ova.estudiantes.descargar');
 
     // Lecciones
     Route::get('lecciones/{id}/preview', [LeccionController::class, 'preview'])
@@ -245,6 +327,15 @@ Route::prefix('profesor')->name('profesor.')->middleware(['auth', 'role:profesor
         ->name('leccion.autoevaluacion');
     Route::post('lecciones/{leccion}/autoevaluacion', [LeccionController::class, 'storeAutoevaluacion'])
         ->name('lecciones.autoevaluacion.store');
+
+    // Evaluaciones OVA (Pre-test / Post-test)
+    Route::prefix('ova/{ova}/evaluacion')->name('ova.evaluacion.')->group(function () {
+        Route::get('{tipo}', [OvaEvaluacionController::class, 'index'])->name('index');
+        Route::post('{tipo}', [OvaEvaluacionController::class, 'store'])->name('store');
+        Route::get('{tipo}/edit', [OvaEvaluacionController::class, 'edit'])->name('edit');
+        Route::put('{tipo}', [OvaEvaluacionController::class, 'update'])->name('update');
+        Route::delete('{tipo}', [OvaEvaluacionController::class, 'destroy'])->name('destroy');
+    });
 
     // Actividades
     Route::prefix('ova/{ova}/lecciones')->name('ova.lecciones.')->group(function () {
@@ -312,24 +403,43 @@ Route::prefix('estudiante')->name('estudiante.')->middleware(['auth'])->group(fu
     // Actividades de Refuerzo - Usando controlador de presentación (layout encapsulado)
     Route::get('/lecciones/{leccion}/actividad/{actividad}', [OvaPresentationController::class, 'showActividad'])
         ->name('lecciones.actividad');
+    Route::post('/actividades/{actividad}/completar', [OvaPresentationController::class, 'completarActividad'])
+        ->name('actividades.completar');
     Route::get('/lecciones/{leccion}/juego', [EstudianteController::class, 'juego'])
         ->name('lecciones.juego');
     Route::get('/lecciones/{leccion}/autoevaluacion', [OvaPresentationController::class, 'showAutoevaluacion'])
         ->name('lecciones.autoevaluacion');
 
     // Foro
-    Route::get('/foro', function () {
-        return view('estudiante.foro.index');
-    })->name('foro');
+    Route::get('ovas/{ova}/foro', [EstudianteForoController::class, 'porOva'])->name('ova.foro');
+    Route::get('foro', [EstudianteForoController::class, 'index'])->name('foro');
+    Route::get('foro/create', [EstudianteForoController::class, 'create'])->name('foro.create');
+    Route::post('foro', [EstudianteForoController::class, 'store'])->name('foro.store');
+    Route::get('foro/{foroTema}', [EstudianteForoController::class, 'show'])->name('foro.show');
+    Route::get('foro/{foroTema}/edit', [EstudianteForoController::class, 'edit'])->name('foro.edit');
+    Route::put('foro/{foroTema}', [EstudianteForoController::class, 'update'])->name('foro.update');
+    Route::delete('foro/{foroTema}', [EstudianteForoController::class, 'destroy'])->name('foro.destroy');
+    Route::post('foro/{foroTema}/respuestas', [EstudianteForoController::class, 'storeRespuesta'])->name('foro.respuestas.store');
+    Route::delete('foro/{foroTema}/respuestas/{respuesta}', [EstudianteForoController::class, 'destroyRespuesta'])->name('foro.respuestas.destroy');
 
     // Repositorio
-    Route::get('/repositorio', function () {
-        return view('estudiante.repositorio.index');
-    })->name('repositorio');
+    Route::get('/repositorio', [EstudianteRepositorioController::class, 'index'])->name('repositorio');
+    Route::get('repositorio/{repositorioArchivo}/download', [EstudianteRepositorioController::class, 'download'])
+        ->name('repositorio.download');
+    Route::get('repositorio/{repositorioArchivo}/preview', [EstudianteRepositorioController::class, 'preview'])
+        ->name('repositorio.preview');
 
     // Calificaciones
     Route::get('/calificaciones', [EstudianteController::class, 'calificaciones'])
         ->name('calificaciones');
+
+    // Evaluaciones OVA (Pre-test / Post-test)
+    Route::get('/ovas/{ova}/evaluacion/{tipo}', [OvaPresentationController::class, 'showEvaluacion'])
+        ->name('ova.evaluacion');
+    Route::post('/ovas/{ova}/evaluacion/{tipo}', [OvaPresentationController::class, 'responderEvaluacion'])
+        ->name('ova.evaluacion.responder');
+    Route::get('/ovas/{ova}/resultados', [OvaPresentationController::class, 'compararResultados'])
+        ->name('ova.resultados');
 
     // Guía del OVA
     Route::get('/ovas/{ova}/guia', [OvaEstudianteController::class, 'showGuia'])

@@ -9,6 +9,10 @@ class ProductoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('productos')->count() > 0) {
+            return;
+        }
+
         DB::table('productos')->insert([
             ['nombre' => 'Curso Redes Básico', 'descripcion' => 'Curso introductorio de redes de computadoras', 'precio' => 49.99, 'created_at' => now(), 'updated_at' => now()],
             ['nombre' => 'Curso Redes Avanzado', 'descripcion' => 'Curso avanzado sobre protocolos y enrutamiento', 'precio' => 79.99, 'created_at' => now(), 'updated_at' => now()],

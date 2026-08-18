@@ -2,18 +2,19 @@
 
 namespace App\Services;
 
-use Opis\JsonSchema\Validator;
 use Opis\JsonSchema\Errors\ErrorFormatter;
 use Opis\JsonSchema\ValidationResult;
+use Opis\JsonSchema\Validator;
 
 class OvaSchemaValidator
 {
     private ?Validator $validator = null;
+
     private ?object $schema = null;
 
     public function __construct()
     {
-        $this->validator = new Validator();
+        $this->validator = new Validator;
         $schemaPath = resource_path('schemas/ova-export.schema.json');
 
         if (! file_exists($schemaPath)) {
@@ -43,7 +44,7 @@ class OvaSchemaValidator
         $result = $this->validate($data);
 
         if (! $result->isValid()) {
-            $formatter = new ErrorFormatter();
+            $formatter = new ErrorFormatter;
             $errors = $formatter->format($result->error());
 
             $messages = [];

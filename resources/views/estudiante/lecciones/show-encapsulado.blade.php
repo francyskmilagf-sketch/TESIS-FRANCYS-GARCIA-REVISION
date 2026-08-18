@@ -1,5 +1,5 @@
 <x-ova-layout :ova="$ova" :progreso="$progreso" :title="'Lección: ' . $leccion->titulo">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-7xl mx-auto">
         <!-- Breadcrumb -->
         <div class="mb-6">
             <nav class="flex items-center gap-2 text-sm text-gray-500">
@@ -61,8 +61,37 @@
                         <h3 class="text-xl font-semibold text-purple-800">Contenido</h3>
                     </div>
                     <div class="text-gray-800 leading-relaxed mt-2">
-                        {!! nl2br(e($contenido)) !!}
+                        @if(str_contains($contenido, '<'))
+                            <div class="prose prose-lg max-w-none">{!! $contenido !!}</div>
+                        @else
+                            {!! nl2br(e($contenido)) !!}
+                        @endif
                     </div>
+                </div>
+                @elseif($tipo === 'imagen')
+                <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                    <img src="{{ asset('storage/' . $bloque['url']) }}"
+                         alt="{{ $bloque['alt'] ?? '' }}"
+                         class="rounded-lg max-w-full mx-auto shadow-md">
+                    @if(!empty($bloque['alt']))
+                    <p class="text-sm text-gray-500 text-center mt-2">{{ $bloque['alt'] }}</p>
+                    @endif
+                </div>
+                @elseif($tipo === 'video')
+                <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                    <div class="aspect-video relative">
+                        {!! App\Helpers\VideoHelper::fixEmbed($bloque['embed'] ?? '') !!}
+                    </div>
+                    @if(!empty($bloque['descripcion']))
+                    <p class="text-sm text-gray-500 text-center mt-2">{{ $bloque['descripcion'] }}</p>
+                    @endif
+                    @if(!empty($bloque['url']))
+                    <p class="text-sm text-gray-500 mt-2 text-center">
+                        <a href="{{ $bloque['url'] }}" target="_blank" rel="noopener" class="text-primary-600 hover:underline">
+                            Ver en {{ str_contains($bloque['url'] ?? '', 'youtube') ? 'YouTube' : 'Vimeo' }}
+                        </a>
+                    </p>
+                    @endif
                 </div>
                 @elseif($tipo === 'actividad')
                 <div class="bg-green-50 rounded-2xl shadow-md p-6 mb-6">
@@ -131,7 +160,7 @@
                         </div>
                         <div>
                             <h3 class="font-semibold text-gray-900 group-hover:text-green-700">{{ $actividad->titulo }}</h3>
-                            <p class="text-sm text-gray-500 capitalize">{{ $actividad->subtipo }}</p>
+                            <p class="text-base text-gray-500 capitalize">{{ $actividad->subtipo }}</p>
                         </div>
                     </div>
                 </a>
@@ -161,7 +190,7 @@
                         <p class="text-gray-500 mt-1">{{ $autoeval->preguntas->count() }} preguntas</p>
                     </div>
                     <a href="{{ ($modo ?? 'estudiante') === 'profesor' ? route('profesor.leccion.autoevaluacion', $leccion->id) : route('estudiante.lecciones.autoevaluacion', $leccion->id) }}"
-                       class="flex items-center gap-2 px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg font-medium transition-colors duration-200">
+                       class="btn-primary">
                         <span>Realizar Evaluación</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>

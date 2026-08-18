@@ -9,6 +9,10 @@ class TipoActividadSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('tipos_actividad')->count() > 0) {
+            return;
+        }
+
         DB::table('tipos_actividad')->insert([
             ['nombre' => 'Drag & Drop', 'componente' => 'dragdrop', 'descripcion' => 'Arrastrar y soltar elementos en zonas correctas', 'created_at' => now(), 'updated_at' => now()],
             ['nombre' => 'Sopa de Letras', 'componente' => 'sopa', 'descripcion' => 'Encontrar palabras ocultas en una cuadrícula', 'created_at' => now(), 'updated_at' => now()],

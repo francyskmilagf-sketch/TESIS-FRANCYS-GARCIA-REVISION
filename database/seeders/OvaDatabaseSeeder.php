@@ -12,12 +12,16 @@ class OvaDatabaseSeeder extends Seeder
             // Independientes (sin FK)
             UserSeeder::class,
             TipoActividadSeeder::class,
-            H5PLibrarySeeder::class,
-            H5PContentSeeder::class,
             ProductoSeeder::class,
 
             // Dependen de users (profesor_id)
             OvaSeeder::class,
+
+            // Dependen de ovas (contenido OVA)
+            GlosarioTerminoSeeder::class,
+            OvaEnlaceWebSeeder::class,
+            OvaReferenciaSeeder::class,
+            CreditoSeeder::class,
 
             // Dependen de ovas
             LeccionSeeder::class,

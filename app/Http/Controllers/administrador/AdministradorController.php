@@ -9,6 +9,7 @@ use App\Models\Notificacion;
 use App\Models\Ova;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AdministradorController extends Controller
 {
@@ -23,13 +24,47 @@ class AdministradorController extends Controller
         $totalActividades = ActividadRefuerzo::count();
         $totalEstudiantes = User::where('role', 'estudiante')->count();
         $totalProfesores = User::where('role', 'profesor')->count();
-        $promedioNotas = 0; // TODO: calcular desde estudiante_leccion
+        $promedioNotas = DB::table('estudiante_leccion')->whereNotNull('nota')->avg('nota') ?? 0;
 
-        // Últimas actividades
-        $ultimasActividades = ActividadRefuerzo::latest()->take(5)->get();
+        // Últimos registros
+        $ultimosOvas = Ova::latest()->take(5)->get();
+        $ultimasLecciones = Leccion::with('ova')->latest()->take(5)->get();
 
         // Notificaciones
         $notificaciones = Notificacion::latest()->take(5)->get();
+
+        // Tendencias diarias (últimos 14 días)
+        $dias = 14;
+        $fechaInicio = now()->subDays($dias - 1)->startOfDay();
+
+        $usuariosPorDia = DB::table('estudiante_leccion')
+            ->selectRaw('DATE(created_at) as date, COUNT(*) as total')
+            ->where('created_at', '>=', $fechaInicio)
+            ->groupBy('date')->orderBy('date')
+            ->pluck('total', 'date');
+
+        $leccionesPorDia = Leccion::selectRaw('DATE(created_at) as date, COUNT(*) as total')
+            ->where('created_at', '>=', $fechaInicio)
+            ->groupBy('date')->orderBy('date')
+            ->pluck('total', 'date');
+
+        // Fill missing days with 0
+        $tendenciaUsuarios = collect(range(0, $dias - 1))->map(function ($i) use ($usuariosPorDia) {
+            return $usuariosPorDia[now()->subDays($i)->format('Y-m-d')] ?? 0;
+        })->reverse()->values()->toArray();
+
+        $tendenciaLecciones = collect(range(0, $dias - 1))->map(function ($i) use ($leccionesPorDia) {
+            return $leccionesPorDia[now()->subDays($i)->format('Y-m-d')] ?? 0;
+        })->reverse()->values()->toArray();
+
+        $usuariosSparklinePoints = $this->buildSparklinePoints($tendenciaUsuarios, 140, 30);
+        $leccionesSparklinePoints = $this->buildSparklinePoints($tendenciaLecciones, 100, 20);
+
+        $usuariosSparklineArea = 'M 0,30 L '.$usuariosSparklinePoints.' L 140,30 Z';
+        $leccionesSparklineArea = 'M 0,20 L '.$leccionesSparklinePoints.' L 100,20 Z';
+
+        $totalUsuariosPeriodo = array_sum($tendenciaUsuarios);
+        $totalLeccionesPeriodo = array_sum($tendenciaLecciones);
 
         return view('admin.dashboard', compact(
             'user',
@@ -39,9 +74,37 @@ class AdministradorController extends Controller
             'totalEstudiantes',
             'totalProfesores',
             'promedioNotas',
-            'ultimasActividades',
-            'notificaciones'
+            'ultimosOvas',
+            'ultimasLecciones',
+            'notificaciones',
+            'tendenciaUsuarios',
+            'tendenciaLecciones',
+            'usuariosSparklinePoints',
+            'leccionesSparklinePoints',
+            'usuariosSparklineArea',
+            'leccionesSparklineArea',
+            'totalUsuariosPeriodo',
+            'totalLeccionesPeriodo'
         ));
+    }
+
+    private function buildSparklinePoints(array $values, int $svgWidth, int $svgHeight, int $padding = 2): string
+    {
+        if (empty($values)) {
+            return '';
+        }
+        $count = count($values);
+        $max = max($values) ?: 1;
+        $min = min($values);
+        $range = $max - $min ?: 1;
+        $points = [];
+        foreach ($values as $i => $val) {
+            $x = $count > 1 ? ($i / ($count - 1)) * $svgWidth : $svgWidth / 2;
+            $y = $svgHeight - $padding - (($val - $min) / $range) * ($svgHeight - 2 * $padding);
+            $points[] = round($x, 1).','.round($y, 1);
+        }
+
+        return implode(' ', $points);
     }
 
     // ===================== OVA MANAGEMENT =====================
@@ -166,8 +229,12 @@ class AdministradorController extends Controller
     // ===================== REPORTS =====================
     public function reportes()
     {
-        // Vista simplificada - solo acceso a reportes (sin datos reales)
-        return view('admin.reportes');
+        $totalOVAs = Ova::count();
+        $totalEstudiantes = User::where('role', 'estudiante')->count();
+        $totalProfesores = User::where('role', 'profesor')->count();
+        $totalLecciones = Leccion::count();
+
+        return view('admin.reportes', compact('totalOVAs', 'totalEstudiantes', 'totalProfesores', 'totalLecciones'));
     }
 
     // ===================== PERFIL =====================

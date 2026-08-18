@@ -3,7 +3,7 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ $leccion->titulo }}
         </h2>
-        <p class="text-sm text-gray-500">
+        <p class="text-base text-gray-500">
             OVA:
             <a href="{{ route('estudiante.ova.show', $leccion->ova->id) }}" class="text-blue-600 hover:underline">
                 {{ $leccion->ova->titulo }}
@@ -11,10 +11,7 @@
         </p>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-        
-        <main class="flex-1 p-6">
-            <x-leccion-contenido :leccion="$leccion" modo="estudiante"/>
-        </main>
+    <div class="max-w-7xl mx-auto">
+        <x-leccion-contenido :leccion="$leccion" modo="estudiante"/>
     </div>
 </x-app-layout>

@@ -34,7 +34,7 @@ class EstudianteController extends Controller
         if ($totalOvasAsignados > 0) {
             $sumaProgreso = 0;
             foreach ($user->ovas as $ova) {
-                $sumaProgreso += $ova->progreso($user->id) ?? 0;
+                $sumaProgreso += $ova->progresoReal($user->id) ?? 0;
             }
             $progresoGeneral = $sumaProgreso / $totalOvasAsignados;
         }
@@ -47,7 +47,7 @@ class EstudianteController extends Controller
 
         // OVAs con progreso individual y lecciones completadas
         $ovas = $user->ovas()->with('lecciones')->get()->map(function ($ova) use ($user) {
-            $ova->progreso_estudiante = $ova->progreso($user->id) ?? 0;
+            $ova->progreso_estudiante = $ova->progresoReal($user->id) ?? 0;
             $ova->lecciones_completadas = $ova->lecciones->filter(fn ($l) => $l->pivot?->completed_at)->count();
 
             return $ova;
@@ -78,7 +78,7 @@ class EstudianteController extends Controller
 
         // Optimizado: cargar lecciones con estudiantes para evitar N+1 en progreso()
         $ovas = $user->ovas()->with(['lecciones.estudiantes'])->get()->map(function ($ova) use ($user) {
-            $ova->progreso_estudiante = $ova->progreso($user->id) ?? 0;
+            $ova->progreso_estudiante = $ova->progresoReal($user->id) ?? 0;
             $ova->lecciones_completadas = $ova->lecciones->filter(fn ($l) => $l->pivot?->completed_at)->count();
 
             return $ova;
@@ -93,7 +93,7 @@ class EstudianteController extends Controller
 
         // Optimizado: cargar lecciones con estudiantes para evitar N+1 en progreso()
         $ova = Ova::with(['lecciones.estudiantes'])->findOrFail($id);
-        $progreso = $ova->progreso($user->id) ?? 0;
+        $progreso = $ova->progresoReal($user->id) ?? 0;
 
         return view('estudiante.ova.show', [
             'ova' => $ova,
@@ -120,7 +120,7 @@ class EstudianteController extends Controller
 
     public function editPerfil()
     {
-        $user = auth()->user();
+        $user = auth()->user()->load('comentarios.profesor');
 
         return view('estudiante.perfil.edit', compact('user'));
     }
@@ -280,6 +280,7 @@ class EstudianteController extends Controller
                         })->toArray(),
                     ];
                 })->toArray();
+
                 return view('profesor.lecciones.quiz', compact('leccion', 'actividad', 'ova', 'quizData'));
 
             case 'dragdrop':

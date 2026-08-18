@@ -1,16 +1,16 @@
 <x-app-layout>
-    <div class="max-w-4xl mx-auto">
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 font-display">Mis Notificaciones</h1>
-            <p class="mt-2 text-gray-600 font-sans">Historial de notificaciones recibidas</p>
-        </div>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Mis Notificaciones
+        </h2>
+    </x-slot>
+
+    <div class="max-w-7xl mx-auto">
+        <p class="mt-2 text-gray-900 font-sans mb-6">Historial de notificaciones recibidas</p>
 
         @if($notificaciones->isEmpty())
-            <div class="bg-white rounded-lg shadow p-8 text-center">
-                <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                </svg>
-                <p class="text-gray-500">No tienes notificaciones</p>
+            <div class="bg-white rounded-lg shadow">
+                <x-empty-state icon="bell" title="No tienes notificaciones" />
             </div>
         @else
             <div class="space-y-4">

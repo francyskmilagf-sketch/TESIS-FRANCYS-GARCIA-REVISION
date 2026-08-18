@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ova;
+use App\Models\RepositorioArchivo;
 
 class OvaRuntimeController extends Controller
 {
@@ -16,8 +17,20 @@ class OvaRuntimeController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ])->findOrFail($id);
 
-        return view('ova-runtime.show', compact('ova'));
+        $archivosRepositorio = $ova->profesor_id
+            ? RepositorioArchivo::where('user_id', $ova->profesor_id)
+                ->orderByDesc('created_at')
+                ->get()
+            : collect();
+
+        $progreso = 0;
+
+        return view('ova-runtime.show', compact('ova', 'progreso', 'archivosRepositorio'));
     }
 }

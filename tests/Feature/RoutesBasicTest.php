@@ -107,9 +107,6 @@ class RoutesBasicTest extends TestCase
     public function test_controllers_exist()
     {
         $requiredControllers = [
-            \App\Http\Controllers\sumaController::class,
-            \App\Http\Controllers\productoController::class,
-            \App\Http\Controllers\H5PController::class,
             \App\Http\Controllers\profesor\ProfesorController::class,
             \App\Http\Controllers\profesor\OvaController::class,
             \App\Http\Controllers\profesor\LeccionController::class,

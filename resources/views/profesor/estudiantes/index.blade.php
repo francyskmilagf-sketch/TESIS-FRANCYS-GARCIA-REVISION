@@ -1,16 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-display">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
             Gestión de Estudiantes
         </h2>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
             <x-dashboard.card>
                     <x-slot name="header">
                     <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-                        <h3 class="text-lg font-semibold text-gray-900 font-display">Estudiantes con OVAs Asignadas</h3>
+                        <h3 class="text-lg font-semibold text-gray-900 font-sans">Estudiantes con OVAs Asignadas</h3>
                         <span class="text-sm text-gray-500 font-sans">{{ $estudiantes->count() }} registros</span>
                     </div>
                 </x-slot>
@@ -67,20 +66,22 @@
                                     <td class="px-4 py-4">
                                         <div class="flex items-center gap-2">
                                             <a href="{{ route('profesor.estudiantes.show', $estudiante->id) }}"
-                                               class="inline-flex items-center px-3 py-1.5 bg-primary-600 text-white text-xs font-medium rounded-lg hover:bg-primary-700 transition-colors">
+                                               class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-primary-700 hover:bg-primary-200">
                                                 Ver
                                             </a>
                                             <a href="{{ route('profesor.estudiantes.asignar', $estudiante->id) }}"
-                                               class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-xs font-medium rounded-lg hover:bg-green-700 transition-colors">
+                                               class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-blue-700 hover:bg-blue-200">
                                                 Asignar
                                             </a>
                                             <form action="{{ route('profesor.estudiantes.destroy', $estudiante->id) }}" method="POST" class="inline">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                        class="inline-flex items-center px-3 py-1.5 bg-red-600 text-white text-xs font-medium rounded-lg hover:bg-red-700 transition-colors"
+                                                        class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-red-700 hover:bg-red-200"
                                                         onclick="return confirm('¿Seguro que deseas eliminar este estudiante?')">
-                                                    Eliminar
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
                                                 </button>
                                             </form>
                                         </div>
@@ -91,7 +92,6 @@
                     </table>
                 </div>
             </x-dashboard.card>
-        </div>
     </div>
 
     @push('scripts')

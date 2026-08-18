@@ -50,7 +50,6 @@ Desarrollar un sistema de **Objetos Virtuales de Aprendizaje (OVA)** que cumpla 
 **📌 Característica que resuelve:** ✅ **Accesibilidad**
 
 ---
-
 ### 🔵 FASE 2: METADATOS - FLEXIBILIDAD
 
 **⏱️ Duración estimada:** ~2-3 días
@@ -207,6 +206,8 @@ Desarrollar un sistema de **Objetos Virtuales de Aprendizaje (OVA)** que cumpla 
 
 **Progreso actual:** 10 de 39 pasos completados (26%)
 
+```
+██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░ 26%
 ```
 ██████████░░░░░░░░░░░░░░░░░░░░░░░░░░ 26%
 ```

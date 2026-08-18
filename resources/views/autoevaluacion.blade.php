@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold text-primary-600">Autoevaluación</h2>
+        <h2 class="font-sans text-2xl font-bold text-primary-600">Autoevaluación</h2>
     </x-slot>
 
     <div class="py-6">

@@ -45,7 +45,7 @@
     justify-content: center;
     align-items: center;
     min-height: calc(100vh - 100px); /* deja espacio para el header */
-    background-color: #f0f0f0;
+    background-color: #f3f4f6;
     padding: 30px;
     width: 100%;
 }
@@ -72,13 +72,13 @@
 }
 
 h1 {
-    color: #333;
+    color: #111827;
     margin-bottom: 20px;
 }
 
 .word-search-grid {
     display: grid;
-    border: 1px solid #ccc;
+    border: 1px solid #d1d5db;
     margin-bottom: 20px;
 }
 
@@ -93,17 +93,17 @@ h1 {
     border: 1px solid #eee;
     cursor: pointer;
     user-select: none;
-    background-color: #f9f9f9;
+    background-color: #f9fafb;
     transition: background-color 0.2s ease;
 }
 
 .grid-cell.selected {
-    background-color: #a7d9f7;
+    background-color: #d4c2ff;
 }
 
 .grid-cell.found {
-    background-color: #a8df8c;
-    color: #333;
+    background-color: #a7f3d0;
+    color: #111827;
 }
 
 .words-to-find {
@@ -111,7 +111,7 @@ h1 {
 }
 
 .words-to-find h2 {
-    color: #555;
+    color: #374151;
     margin-bottom: 10px;
 }
 
@@ -125,22 +125,22 @@ h1 {
 }
 
 #words-list li {
-    background-color: #e0e0e0;
+    background-color: #e5e7eb;
     padding: 8px 15px;
     border-radius: 5px;
-    color: #333;
+    color: #111827;
     font-weight: bold;
     transition: background-color 0.3s ease, text-decoration 0.3s ease;
 }
 
 #words-list li.found {
-    background-color: #4CAF50;
+    background-color: #10b981;
     color: white;
     text-decoration: line-through;
 }
 
 .btn-game {
-    background-color: #2196f3;
+    background-color: #6600FF;
     color: white;
     padding: 10px 20px;
     border: none;
@@ -148,12 +148,12 @@ h1 {
     cursor: pointer;
     font-size: 1em;
     margin-top: 15px;
-    margin-left: 10px; /* separación entre botones */
+    margin-left: 10px;
     transition: background-color 0.3s ease;
 }
 
 .btn-game:hover {
-    background-color: #1976d2;
+    background-color: #4a00cc;
 }
 </style>
 

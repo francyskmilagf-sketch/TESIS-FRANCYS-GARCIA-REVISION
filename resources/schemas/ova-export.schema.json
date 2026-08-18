@@ -144,6 +144,104 @@
                 }
             }
         },
+        "glosario": {
+            "type": "array",
+            "description": "List of glossary terms for the OVA",
+            "items": {
+                "type": "object",
+                "required": ["termino", "definicion"],
+                "additionalProperties": false,
+                "properties": {
+                    "termino": {
+                        "type": "string",
+                        "description": "Glossary term"
+                    },
+                    "definicion": {
+                        "type": "string",
+                        "description": "Term definition"
+                    }
+                }
+            }
+        },
+        "referencias": {
+            "type": "array",
+            "description": "List of APA references for the OVA",
+            "items": {
+                "type": "object",
+                "required": ["tipo_fuente", "referencia_apa"],
+                "additionalProperties": false,
+                "properties": {
+                    "tipo_fuente": {
+                        "type": "string",
+                        "description": "Source type (libro, articulo, web, tesis, etc.)"
+                    },
+                    "referencia_apa": {
+                        "type": "string",
+                        "description": "Full APA reference text"
+                    }
+                }
+            }
+        },
+        "enlaces_web": {
+            "type": "array",
+            "description": "List of web links for the OVA",
+            "items": {
+                "type": "object",
+                "required": ["titulo", "url"],
+                "additionalProperties": false,
+                "properties": {
+                    "titulo": {
+                        "type": "string",
+                        "description": "Link title"
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Link URL"
+                    },
+                    "descripcion": {
+                        "type": "string",
+                        "description": "Link description"
+                    }
+                }
+            }
+        },
+        "creditos": {
+            "oneOf": [
+                {
+                    "type": "null",
+                    "description": "No credits defined for this OVA"
+                },
+                {
+                    "type": "object",
+                    "description": "Credits / authorship information for the OVA",
+                    "required": ["tesista", "asesor_academico", "asesor_contenido", "anio_produccion", "derechos_reservados"],
+                    "additionalProperties": false,
+                    "properties": {
+                        "tesista": {
+                            "type": "string",
+                            "description": "Thesis student name"
+                        },
+                        "asesor_academico": {
+                            "type": "string",
+                            "description": "Academic advisor name"
+                        },
+                        "asesor_contenido": {
+                            "type": "string",
+                            "description": "Content advisor name"
+                        },
+                        "anio_produccion": {
+                            "type": "string",
+                            "description": "Production year"
+                        },
+                        "derechos_reservados": {
+                            "type": "string",
+                            "description": "Copyright / all rights reserved text"
+                        }
+                    }
+                }
+            ]
+        },
         "lecciones": {
             "type": "array",
             "description": "List of lessons in the OVA",

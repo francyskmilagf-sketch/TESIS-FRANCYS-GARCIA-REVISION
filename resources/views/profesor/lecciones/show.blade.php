@@ -1,26 +1,27 @@
 <x-app-layout>
+
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight font-sans">
            Lección: {{ $leccion->titulo }} (Módulo: {{ $ova->titulo }})
         </h2>
     </x-slot>
 
-<div class="flex min-h-screen bg-gray-100">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
 
-
-    <div class="py-6 px-6">
-        <div class="max-w-4xl mx-auto bg-white shadow rounded p-6">
+            <div class="mb-4">
+                <a href="{{ route('profesor.ova.show', $ova->id) }}" class="btn-secondary">&larr; Volver al Módulo</a>
+            </div>
 
             <!-- Objetivo -->
             @if($leccion->objetivo)
                 <h3 class="text-lg font-semibold mb-2">Objetivo de la lección</h3>
-                <div class="prose mb-4">{!! nl2br(e($leccion->objetivo)) !!}</div>
+                <div class="prose max-w-none mb-4">{!! nl2br(e($leccion->objetivo)) !!}</div>
             @endif
 
             <!-- Introducción -->
             @if($leccion->introduccion)
                 <h3 class="text-lg font-semibold mb-2">Introducción</h3>
-                <div class="prose mb-4">{!! nl2br(e($leccion->introduccion)) !!}</div>
+                <div class="prose max-w-none mb-4">{!! nl2br(e($leccion->introduccion)) !!}</div>
             @endif
 
             <!-- Bloques de contenido -->
@@ -34,8 +35,28 @@
 
                     @if($tipo === 'contenido' && !empty($contenido))
                         <h3 class="text-lg font-semibold mb-2">Contenido</h3>
-                        <div class="prose mb-4">
-                            {!! nl2br(e(is_array($contenido) ? json_encode($contenido, JSON_PRETTY_PRINT) : $contenido)) !!}
+                        <div class="prose max-w-none mb-4">
+                            @php $textoContenido = is_array($contenido) ? json_encode($contenido, JSON_PRETTY_PRINT) : $contenido; @endphp
+                            @if(str_contains($textoContenido, '<'))
+                                {!! $textoContenido !!}
+                            @else
+                                {!! nl2br(e($textoContenido)) !!}
+                            @endif
+                        </div>
+                    @elseif($tipo === 'imagen')
+                        <div class="mb-4">
+                            <img src="{{ asset('storage/' . $bloque['url']) }}"
+                                 alt="{{ $bloque['alt'] ?? '' }}"
+                                 class="rounded-lg max-w-full mx-auto shadow-md">
+                        </div>
+                    @elseif($tipo === 'video')
+                        <div class="mb-4">
+                            <div class="aspect-video relative">
+                                {!! App\Helpers\VideoHelper::fixEmbed($bloque['embed'] ?? '') !!}
+                            </div>
+                            @if(!empty($bloque['descripcion']))
+                            <p class="text-sm text-gray-500 text-center mt-2">{{ $bloque['descripcion'] }}</p>
+                            @endif
                         </div>
                     @endif
                 @endforeach
@@ -83,16 +104,12 @@
             <!-- Autoevaluación -->
             @if($leccion->autoevaluacion)
                 <h3 class="text-lg font-semibold mb-2">Autoevaluación</h3>
-                <div class="prose mb-4">{!! nl2br(e($leccion->autoevaluacion)) !!}</div>
+                <div class="prose max-w-none mb-4">{!! nl2br(e($leccion->autoevaluacion)) !!}</div>
             @endif
 
-            <div class="flex space-x-4 mt-4">
+            <div class="flex items-center gap-1.5 mt-4">
                 <a href="{{ route('profesor.ova.lecciones.edit', [$ova->id, $leccion->id]) }}" 
-                   class="text-blue-600 hover:underline">Editar</a>
-                <a href="{{ route('profesor.ova.show', $ova->id) }}" 
-                   class="text-gray-600 hover:underline">Volver al Módulo</a>
+                   class="inline-flex items-center justify-center rounded font-semibold text-sm px-3 py-1 text-gray-600 hover:bg-gray-200">Editar</a>
             </div>
-        </div>
     </div>
-</div>
 </x-app-layout>

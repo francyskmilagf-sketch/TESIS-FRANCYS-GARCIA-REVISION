@@ -1,6 +1,6 @@
 @props(['leccion', 'modo' => 'estudiante'])
 
-<div class="max-w-5xl mx-auto">
+<div class="max-w-7xl mx-auto">
 
 {{-- Objetivo de la lección (solo para estudiantes) --}}
 @if($leccion->objetivo) 
@@ -55,10 +55,39 @@
                     <h3 class="text-xl font-semibold text-purple-800">Contenido</h3>
                 </div>
                 <div class="text-gray-800 leading-relaxed mt-2">
-                    {!! nl2br(e($contenido)) !!}
+                    @if(str_contains($contenido, '<'))
+                        <div class="prose prose-lg max-w-none">{!! $contenido !!}</div>
+                    @else
+                        {!! nl2br(e($contenido)) !!}
+                    @endif
                 </div>
             </div>
 
+        @elseif($tipo === 'imagen')
+            <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                <img src="{{ asset('storage/' . $bloque['url']) }}"
+                     alt="{{ $bloque['alt'] ?? '' }}"
+                     class="rounded-lg max-w-full mx-auto shadow-md">
+                @if(!empty($bloque['alt']))
+                <p class="text-sm text-gray-500 text-center mt-2">{{ $bloque['alt'] }}</p>
+                @endif
+            </div>
+        @elseif($tipo === 'video')
+            <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                <div class="aspect-video relative">
+                    {!! App\Helpers\VideoHelper::fixEmbed($bloque['embed'] ?? '') !!}
+                </div>
+                @if(!empty($bloque['descripcion']))
+                <p class="text-sm text-gray-500 text-center mt-2">{{ $bloque['descripcion'] }}</p>
+                @endif
+                @if(!empty($bloque['url']))
+                <p class="text-sm text-gray-500 mt-2 text-center">
+                    <a href="{{ $bloque['url'] }}" target="_blank" rel="noopener" class="text-primary-600 hover:underline">
+                        Ver en {{ str_contains($bloque['url'] ?? '', 'youtube') ? 'YouTube' : 'Vimeo' }}
+                    </a>
+                </p>
+                @endif
+            </div>
         @elseif($tipo === 'actividad')
             <div class="bg-blue-50 rounded-2xl shadow-md p-6 mb-6 space-y-4">
                 <div class="flex items-center space-x-2 mb-3">

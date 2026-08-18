@@ -9,6 +9,10 @@ class ComentarioSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('comentarios')->count() > 0) {
+            return;
+        }
+
         DB::table('comentarios')->insert([
             [
                 'id' => 1,

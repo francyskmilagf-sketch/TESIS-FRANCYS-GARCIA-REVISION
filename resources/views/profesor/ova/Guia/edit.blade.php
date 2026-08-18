@@ -5,14 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="flex min-h-screen bg-gray-100">
-
-        {{-- Menú lateral izquierdo --}}
-        
-
-        {{-- Contenido principal --}}
-        <main class="flex-1 p-6">
-            <div class="max-w-2xl mx-auto bg-white shadow rounded p-6">
+    <div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
                 <form action="{{ route('profesor.guia.update', $ova->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
@@ -61,16 +54,13 @@
 
                     {{-- Botones --}}
                     <div class="flex justify-end">
-                        <a href="{{ route('profesor.ova.show', $ova->id) }}" class="mr-2 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded">
+                        <a href="{{ route('profesor.ova.show', $ova->id) }}" class="mr-2 btn-secondary">
                             Cancelar
                         </a>
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-black font-bold py-2 px-4 rounded">
+                        <button type="submit" class="btn-primary">
                             Guardar Cambios
                         </button>
                     </div>
                 </form>
             </div>
-        </main>
-
-    </div>
 </x-app-layout>

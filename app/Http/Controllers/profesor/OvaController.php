@@ -5,6 +5,7 @@ namespace App\Http\Controllers\profesor;
 use App\Http\Controllers\Controller;
 use App\Models\Guia;
 use App\Models\Ova;
+use App\Models\RepositorioArchivo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -52,7 +53,13 @@ class ovaController extends Controller
         $request->validate([
             'numero_modulo' => 'required|integer|min:1',
             'titulo' => 'required|string|max:255',
+            'proposito' => 'nullable|string',
             'descripcion' => 'nullable|string',
+            'nombre_asignatura' => 'nullable|string|max:255',
+            'codigo_asignatura' => 'nullable|string|max:50',
+            'carrera' => 'nullable|string|max:255',
+            'programa_academico' => 'nullable|string|max:255',
+            'semestre' => 'nullable|integer|min:1|max:12',
             'metadata_version' => 'required|string|max:20',
             'metadata_autor' => 'required|string|max:255',
             'metadata_tags' => 'required|string',
@@ -64,7 +71,13 @@ class ovaController extends Controller
         $ova = Ova::create([
             'numero_modulo' => $request->numero_modulo,
             'titulo' => $request->titulo,
+            'proposito' => $request->proposito,
             'descripcion' => $request->descripcion,
+            'nombre_asignatura' => $request->nombre_asignatura,
+            'codigo_asignatura' => $request->codigo_asignatura,
+            'carrera' => $request->carrera,
+            'programa_academico' => $request->programa_academico,
+            'semestre' => $request->semestre,
         ]);
 
         // Crear archivo metadata.json
@@ -93,7 +106,7 @@ class ovaController extends Controller
 
     public function show(string $id)
     {
-        $ova = \App\Models\Ova::with('lecciones')->findOrFail($id);
+        $ova = \App\Models\Ova::with(['lecciones', 'glosarioTerminos', 'enlacesWeb', 'referencias', 'creditos', 'evaluaciones.preguntas'])->findOrFail($id);
 
         return view('profesor.ova.show', compact('ova'));
     }
@@ -116,14 +129,26 @@ class ovaController extends Controller
         $request->validate([
             'numero_modulo' => 'nullable|integer|min:1',
             'titulo' => 'required|string|max:255',
+            'proposito' => 'nullable|string',
             'descripcion' => 'nullable|string',
+            'nombre_asignatura' => 'nullable|string|max:255',
+            'codigo_asignatura' => 'nullable|string|max:50',
+            'carrera' => 'nullable|string|max:255',
+            'programa_academico' => 'nullable|string|max:255',
+            'semestre' => 'nullable|integer|min:1|max:12',
         ]);
 
         // Guardar cambios
         $ova->update([
             'numero_modulo' => $request->numero_modulo,
             'titulo' => $request->titulo,
+            'proposito' => $request->proposito,
             'descripcion' => $request->descripcion,
+            'nombre_asignatura' => $request->nombre_asignatura,
+            'codigo_asignatura' => $request->codigo_asignatura,
+            'carrera' => $request->carrera,
+            'programa_academico' => $request->programa_academico,
+            'semestre' => $request->semestre,
         ]);
 
         return redirect()->route('profesor.ova.index')->with('success', 'OVA actualizado correctamente');
@@ -163,12 +188,27 @@ class ovaController extends Controller
 
     public function vistaEstudiante($id)
     {
-        $ova = \App\Models\Ova::with(['lecciones', 'guia'])->findOrFail($id);
+        $ova = \App\Models\Ova::with([
+            'lecciones.actividadesRefuerzo.dragdropItems',
+            'lecciones.actividadesRefuerzo.crucigrama.palabras',
+            'lecciones.actividadesRefuerzo.sopaDeLetras.palabras',
+            'lecciones.actividadesRefuerzo.memoria.cartas',
+            'lecciones.actividadesRefuerzo.preguntas.opciones',
+            'lecciones.autoevaluacionRelacion.preguntas.opciones',
+            'guia',
+        ])->findOrFail($id);
+
+        $archivosRepositorio = $ova->profesor_id
+            ? RepositorioArchivo::where('user_id', $ova->profesor_id)
+                ->orderByDesc('created_at')
+                ->get()
+            : collect();
 
         return view('estudiante.ova.show-encapsulado', [
             'ova' => $ova,
-            'progreso' => $ova->progreso(1),
+            'progreso' => $ova->progresoReal(1),
             'modo' => 'profesor',
+            'archivosRepositorio' => $archivosRepositorio,
         ]);
     }
 
@@ -372,6 +412,10 @@ class ovaController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaExportService;
@@ -396,6 +440,10 @@ class ovaController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaHtmlExportService;
@@ -417,6 +465,10 @@ class ovaController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaScormExportService;

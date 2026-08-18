@@ -24,7 +24,7 @@ class OvaEstudianteController extends Controller
 
         return view('estudiante.ova.show', [
             'ova' => $ova->load('lecciones'),
-            'progreso' => $ova->progreso($estudiante->id),
+            'progreso' => $ova->progresoReal($estudiante->id),
             'modo' => 'estudiante',
         ]);
     }
@@ -53,6 +53,10 @@ class OvaEstudianteController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaExportService;
@@ -78,6 +82,10 @@ class OvaEstudianteController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaHtmlExportService;
@@ -100,6 +108,10 @@ class OvaEstudianteController extends Controller
             'lecciones.actividadesRefuerzo.preguntas.opciones',
             'lecciones.autoevaluacionRelacion.preguntas.opciones',
             'guia',
+            'glosarioTerminos',
+            'enlacesWeb',
+            'referencias',
+            'creditos',
         ]);
 
         $exportService = new \App\Services\OvaScormExportService;

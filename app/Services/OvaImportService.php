@@ -49,7 +49,7 @@ class OvaImportService
     private function getValidator(): OvaSchemaValidator
     {
         if (! $this->schemaValidator) {
-            $this->schemaValidator = new OvaSchemaValidator();
+            $this->schemaValidator = new OvaSchemaValidator;
         }
 
         return $this->schemaValidator;

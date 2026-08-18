@@ -9,6 +9,10 @@ class CrucigramaPalabraSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('crucigrama_palabras')->count() > 0) {
+            return;
+        }
+
         DB::table('crucigrama_palabras')->insert([
             ['id' => 422, 'crucigrama_id' => 4, 'palabra' => 'wifi', 'pista' => 'tecnología de comunicación inalámbrica basada en el estándar IEEE 802.11', 'fila_inicio' => 0, 'col_inicio' => 0, 'direccion' => 'horizontal', 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],
             ['id' => 423, 'crucigrama_id' => 4, 'palabra' => 'amor', 'pista' => 'MI AMOCHITO', 'fila_inicio' => 4, 'col_inicio' => 4, 'direccion' => 'vertical', 'created_at' => '2026-01-16 03:22:38', 'updated_at' => '2026-01-16 03:22:38'],
